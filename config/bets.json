@@ -1,0 +1,15 @@
+{
+  "$comment": "The friends' snow bets for winter 2026-27. Times are UK local time. Edit here; the site and tests read this file.",
+  "season": "2026-27",
+  "rule": "Closest guess to the first snow of the winter at St James's Park wins (the time of the first confirmed SNOW verdict). The NO SNOW bet wins if there has been no snow by the deadline.",
+  "noSnowDeadline": "2027-04-30",
+  "bets": [
+    { "id": "div", "name": "Div", "guess": "2026-12-17T06:00" },
+    { "id": "haydn", "name": "Haydn", "guess": "2026-12-21T08:00" },
+    { "id": "santi", "name": "Santi", "guess": "2026-12-30T07:00" },
+    { "id": "david", "name": "David", "guess": "2027-01-11T03:00" },
+    { "id": "sophie", "name": "Sophie", "guess": "2027-01-17T10:00" },
+    { "id": "sam", "name": "Sam", "guess": "2027-01-21T06:00" },
+    { "id": "rachel", "name": "Rachel", "guess": null }
+  ]
+}

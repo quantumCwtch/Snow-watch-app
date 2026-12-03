@@ -1,6 +1,8 @@
 import type { SummaryDay } from '../lib/types';
-import { loadSummary, verdictLabel, fmtTemp, el } from './shared';
+import { loadSummary, loadLatest, verdictLabel, fmtTemp, el } from './shared';
 import { renderHistory } from './history';
+import { loadBets, renderBetsTable } from './betsView';
+import { ukDateOf } from '../lib/ukTime';
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -43,6 +45,11 @@ async function main() {
     );
     add('Current run without snow', `${s.currentRunWithoutSnow} days`);
     renderHistory($('history'), s.days, 14);
+    const latest = await loadLatest().catch(() => null);
+    const today = latest?.today?.date ?? ukDateOf(new Date());
+    loadBets(s.days, latest, today)
+      .then((data) => renderBetsTable($('bets'), data))
+      .catch(() => ($('bets').textContent = 'The bets could not be loaded.'));
     $('snow-list').replaceChildren(table(s.days.filter((d) => d.verdict === 'SNOW'), 'No snow days recorded yet. The high score table awaits.'));
     $('sleet-list').replaceChildren(table(s.days.filter((d) => d.verdict === 'SLEET'), 'No sleet near-misses yet.'));
     $('possible-list').replaceChildren(

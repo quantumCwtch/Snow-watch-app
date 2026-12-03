@@ -22,6 +22,7 @@ import { fetchDatahub, fetchAws, StationMismatchError, type DatahubResult, type 
 import { aggregateAwsHourly } from './parsers';
 import { fetchNearby, type NearbyFetchResult } from './nearby';
 import { fetchSynopArchive, fetchMetarArchive } from './archive';
+import { writeForecast } from './forecast';
 import {
   buildDayRecord,
   buildSummary,
@@ -298,6 +299,14 @@ async function main() {
   });
   await writeJson(join(dataDir, 'latest.json'), latest);
   log(`Today so far (${today}): ${todaySummary.rule.verdict}, ${todaySummary.scene.label}. Status ${status.status}.`);
+
+  // Bets outlook: ensemble forecasts (never used for verdicts). Failure is not fatal;
+  // the page shows the forecast's age.
+  try {
+    log(`Forecast: ${await writeForecast(dataDir, now)}.`);
+  } catch (e) {
+    log('Forecast error:', (e as Error).message);
+  }
 
   if (!dhHourly.length && !awsMinutes.length) process.exit(3);
 }

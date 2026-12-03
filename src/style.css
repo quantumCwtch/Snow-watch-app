@@ -216,3 +216,18 @@ code { color: var(--accent); overflow-wrap: anywhere; }
   font-size: 0.85rem;
 }
 details summary { cursor: pointer; color: var(--link); margin: 8px 0; }
+
+/* Snow bets */
+.bet-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.bet-card { display: flex; gap: 12px; align-items: flex-start; padding: 8px; background: #0b0b14; border: 2px solid #333c57; }
+.bet-card .avatar { flex: none; image-rendering: pixelated; border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+.bet-body { min-width: 0; }
+.bet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.bet-when { color: var(--muted); }
+.bet-quip { margin-top: 2px; }
+.bet-facts { margin-top: 2px; }
+.bet-badge { font-weight: 700; padding: 0 6px; border: 2px solid currentColor; font-size: 0.85rem; letter-spacing: 0.05em; }
+.bet-likely, .bet-won { color: #5fdc8a; }
+.bet-unlikely { color: #ffcd75; }
+.bet-not-looking-good, .bet-lost { color: #ff6b6b; }
+.bet-state-lost { opacity: 0.75; }

@@ -8,6 +8,7 @@ import { ukDateOf, ukTimeOf } from '../lib/ukTime';
 import { codeLabel } from '../lib/config';
 import type { LatestSnapshot, SceneCategory, SceneVariant, SummaryDay } from '../lib/types';
 import { winterStatus, winterText } from '../lib/winter';
+import { loadBets, renderUpcoming } from './betsView';
 import {
   loadLatest, loadSummary, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
   previewParam, previewSnapshot, PREVIEW_SCENES, BASE,
@@ -171,6 +172,10 @@ async function fillWinter(latest: LatestSnapshot | null, preview: boolean, now: 
       return;
     }
   }
+  // The bets panel uses the same history.
+  loadBets(days, latest, today)
+    .then((data) => renderUpcoming($('bets-upcoming'), data, today))
+    .catch(() => ($('bets-upcoming').textContent = 'The bets could not be loaded.'));
   let status = winterStatus(days, latest, today);
   if (preview && status.snowed && !status.localTime) status = { ...status, localTime: '09:00' };
   dd.className = `winter-line ${status.snowed ? 'winter-snow' : 'winter-none'}`;

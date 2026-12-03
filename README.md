@@ -117,6 +117,13 @@ The scene uses the **most significant** weather observed that day, not the avera
   - London City, Heathrow and Northolt METARs from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) archive.
   - These are used automatically around midnight for incomplete days up to 14 days old, and on any manual back-fill. They filled 12–24 November 2026, after an outage caused by the station check.
 - **"This winter, so far":** the title screen's "Has it snowed?" panel shows **No snow** in bold red until the first SNOW verdict of the snow season, which runs from 1 October to 30 September. It then turns bold green with the time and date of the first snow, taken from that day's earliest snow report and marked provisional if it's from today's data. The logic is in `src/lib/winter.ts`.
+- **Snow bets:** the seven friends' bets are in `config/bets.json`. The closest guess to the first snow of the winter wins, and Rachel's NO SNOW bet wins if there's no snow by 30 April 2027.
+  - The High scores page lists every bet with a pixel-art avatar.
+  - The title screen shows "Upcoming bet dates to watch": the next three dates, plus Rachel's bet.
+  - Each bet's outlook (LIKELY, UNLIKELY or NOT LOOKING GOOD) comes from ensemble forecasts. These are the Met Office MOGREPS-G and ECMWF ensembles via the [Open-Meteo](https://open-meteo.com/) API (CC BY 4.0, no key), written to `data/forecast.json` on every pipeline run.
+  - The probability is the share of forecast runs showing at least 0.1 cm of snow that day: 40% or more is LIKELY, 10–39% UNLIKELY, under 10% NOT LOOKING GOOD.
+  - Beyond the 15-day forecast range the outlook is UNLIKELY, because snow in central London is rare.
+  - Forecasts never affect a snow verdict.
 - **History chart:** the High scores page shows the last 14 days (temperature range, rainfall and verdicts), with a table view.
 - **Historical context (not implemented yet):** MIDAS Open via CEDA (Open Government Licence) is quality-controlled but published with a delay. It would suit a future "past snow days" feature.
 
