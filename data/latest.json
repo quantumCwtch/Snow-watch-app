@@ -1,34 +1,32 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-03T08:11:47.490Z",
- "status": "PARTIAL",
- "statusMessage": "St James's Park observations from AWS only (no DataHub weather codes); snow is confirmed using nearby present-weather sensors. (DATAHUB_API_KEY is not set.) Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
+ "generatedAt": "2026-12-03T08:23:43.057Z",
+ "status": "OK",
+ "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
-  "datahubGeohash": null,
-  "datahubArea": null,
+  "datahubGeohash": "gcpvj0",
+  "datahubArea": "Greater London",
   "awsName": "London St Jamess Park Automatic Weather Station",
   "verified": {
-   "datahub": false,
+   "datahub": true,
    "aws": true
   }
  },
  "latestObservation": {
-  "time": "2026-12-03T06:00:00Z",
+  "time": "2026-12-03T08:00:00Z",
   "weatherCode": null,
-  "temperatureC": 9.4,
-  "minTemperatureC": 9.4,
-  "maxTemperatureC": 9.53,
+  "temperatureC": 9.58,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 96.2,
+  "humidityPct": 97,
   "mslpHpa": null,
-  "precipMm": 1,
+  "precipMm": null,
   "sources": [
-   "aws"
+   "datahub"
   ]
  },
  "today": {
@@ -41,13 +39,13 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 7,
+   "nearbyCoverageHours": 8,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 7 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 8 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
@@ -57,14 +55,15 @@
    "basis": "Up to 1.2 mm fell in one hour."
   },
   "minTemperatureC": 9.1,
-  "maxTemperatureC": 9.5,
+  "maxTemperatureC": 9.6,
   "totalPrecipMm": 4.2,
   "completeness": {
    "hoursExpected": 9,
-   "hoursReceived": 7,
+   "hoursReceived": 9,
    "hoursWithCode": 0
   },
   "sources": [
+   "datahub",
    "aws"
   ]
  },
