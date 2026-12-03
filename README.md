@@ -116,6 +116,7 @@ The scene uses the **most significant** weather observed that day, not the avera
   - St James's Park's own SYNOP reports (WMO 03770) from the [Ogimet](https://www.ogimet.com/) archive of WMO messages. These give temperature and hourly rainfall, but no weather code. Checked against the Met Office AWS data for 27 November 2026: temperatures agree within 0.18 °C, and rainfall is identical (0.6 mm).
   - London City, Heathrow and Northolt METARs from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) archive.
   - These are used automatically around midnight for incomplete days up to 14 days old, and on any manual back-fill. They filled 12–24 November 2026, after an outage caused by the station check.
+- **"This winter, so far":** the title screen's "Has it snowed?" panel shows **No snow** in bold red until the first SNOW verdict of the snow season, which runs from 1 October to 30 September. It then turns bold green with the time and date of the first snow, taken from that day's earliest snow report and marked provisional if it's from today's data. The logic is in `src/lib/winter.ts`.
 - **History chart:** the High scores page shows the last 14 days (temperature range, rainfall and verdicts), with a table view.
 - **Historical context (not implemented yet):** MIDAS Open via CEDA (Open Government Licence) is quality-controlled but published with a delay. It would suit a future "past snow days" feature.
 

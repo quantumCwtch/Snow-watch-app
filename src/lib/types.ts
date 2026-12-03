@@ -209,6 +209,8 @@ export interface SummaryDay {
   maxTemperatureC: number | null;
   /** Total precipitation for the day in mm (St James's Park). */
   totalPrecipMm?: number | null;
+  /** On SNOW days: UK local time (HH:MM) of the first snow report. */
+  firstSnowLocalTime?: string | null;
   sources?: SourceId[];
   completeness: number;
 }

@@ -6,9 +6,10 @@ import { isNight } from '../lib/sun';
 import { config } from '../lib/config';
 import { ukDateOf, ukTimeOf } from '../lib/ukTime';
 import { codeLabel } from '../lib/config';
-import type { LatestSnapshot, SceneCategory, SceneVariant } from '../lib/types';
+import type { LatestSnapshot, SceneCategory, SceneVariant, SummaryDay } from '../lib/types';
+import { winterStatus, winterText } from '../lib/winter';
 import {
-  loadLatest, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
+  loadLatest, loadSummary, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
   previewParam, previewSnapshot, PREVIEW_SCENES, BASE,
 } from './shared';
 
@@ -56,6 +57,7 @@ async function main() {
   }
 
   fillPanels(latest, preview);
+  void fillWinter(latest, preview, now);
 
   const intro: Intro = latest
     ? decideIntro(latest)
@@ -153,6 +155,26 @@ function screenAnnouncement(intro: Intro): string {
     default:
       return '';
   }
+}
+
+/** "This winter, so far": bold red "No snow" until the first SNOW verdict, then green. */
+async function fillWinter(latest: LatestSnapshot | null, preview: boolean, now: Date) {
+  const dd = $('v-winter');
+  const today = latest?.today?.date ?? ukDateOf(now);
+  let days: SummaryDay[] = [];
+  if (!preview) {
+    try {
+      days = (await loadSummary()).days;
+    } catch {
+      dd.className = 'winter-line';
+      dd.textContent = 'Unknown: the history could not be loaded.';
+      return;
+    }
+  }
+  let status = winterStatus(days, latest, today);
+  if (preview && status.snowed && !status.localTime) status = { ...status, localTime: '09:00' };
+  dd.className = `winter-line ${status.snowed ? 'winter-snow' : 'winter-none'}`;
+  dd.textContent = winterText(status) + (preview && status.snowed ? ' (sample)' : '');
 }
 
 function fillPanels(latest: LatestSnapshot | null, preview: boolean) {

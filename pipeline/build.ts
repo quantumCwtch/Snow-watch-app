@@ -212,12 +212,18 @@ export function buildDayRecord(inp: DayInputs): DayRecord {
   };
 }
 
+/** Earliest snow trigger of a SNOW day (on SNOW days every trigger is a snow report). */
+function firstSnowTime(r: DayRecord): string | null {
+  return r.rule.triggers.slice().sort((a, b) => a.time.localeCompare(b.time))[0]?.localTime ?? null;
+}
+
 export function summaryDayOf(r: DayRecord): SummaryDay {
   return {
     date: r.date,
     verdict: r.verdict,
     possibleSnow: r.rule.possibleSnow,
     hailSeen: r.rule.hailSeen,
+    firstSnowLocalTime: r.verdict === 'SNOW' ? firstSnowTime(r) : null,
     confirmedBy: r.rule.confirmedBy ?? null,
     nearbySnow: (r.rule.nearbySnowHours ?? []).length > 0,
     category: r.scene.category,
