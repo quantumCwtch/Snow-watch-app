@@ -89,13 +89,13 @@ describe('winning windows and spotlight', () => {
 
   it('shows the window holder, then the bet-day prayer, then the winner', () => {
     const waiting = evaluateBets(BETS, null, null, '2026-12-03');
-    expect(spotlightFor(waiting, new Date('2026-12-03T10:00Z'), '2026-12-03')).toMatchObject({ id: 'div', mode: 'window' });
+    expect(spotlightFor(waiting, new Date('2026-12-03T10:00Z'), '2026-12-03')).toMatchObject({ id: 'div', mode: 'window', caption: 'DIV' });
     expect(spotlightFor(waiting, new Date('2026-12-20T10:00Z'), '2026-12-20')).toMatchObject({ id: 'haydn', mode: 'window' });
     const day = spotlightFor(evaluateBets(BETS, null, null, '2026-12-21'), new Date('2026-12-21T05:00Z'), '2026-12-21')!;
     expect(day).toMatchObject({ id: 'haydn', mode: 'bet-day', caption: "HAYDN'S BET DAY: 08:00" });
     expect(day.lines[0]).toBe('PLEASE SNOW, PLEASE SNOW, PLEEEEASE!');
     const won = evaluateBets(BETS, { date: '2027-01-12', localTime: '09:00' }, null, '2027-01-12');
-    expect(spotlightFor(won, new Date('2027-01-12T10:00Z'), '2027-01-12')).toMatchObject({ id: 'david', mode: 'winner' });
+    expect(spotlightFor(won, new Date('2027-01-12T10:00Z'), '2027-01-12')).toMatchObject({ id: 'david', mode: 'winner', caption: 'DAVID: WINNER!' });
   });
 
   it('counts down to the exact bet time', () => {

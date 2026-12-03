@@ -355,7 +355,7 @@ export function spotlightFor(statuses: BetStatus[], now: Date, today: string, be
       id: winner.bet.id,
       name: winner.bet.name,
       mode: 'winner',
-      caption: 'SNOW BET WINNER!',
+      caption: `${winner.bet.name.toUpperCase()}: WINNER!`,
       lines: ['I WON THE SNOW BET!', WIN_LINES[winner.bet.id] ?? 'CALLED IT!'],
     };
   }
@@ -377,7 +377,7 @@ export function spotlightFor(statuses: BetStatus[], now: Date, today: string, be
     id: w.bet.id,
     name: w.bet.name,
     mode: 'window',
-    caption: 'IF IT SNOWS NOW...',
+    caption: w.bet.name.toUpperCase(),
     until: `${w.to.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' })}, ${w.to.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London' })}`,
     lines: ['SNOW NOW AND I WIN!', `MY WINNING WINDOW RUNS TO ${shortWhen(w.to)}`, WINDOW_LINES[w.bet.id] ?? 'SNOW NOW, PLEASE!'],
   };
