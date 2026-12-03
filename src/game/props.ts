@@ -27,7 +27,14 @@ export type PropId =
   | 'fan'
   | 'bin-bag'
   | 'binoculars'
-  | 'point';
+  | 'point'
+  | 'dog'
+  | 'camera'
+  | 'croissant'
+  | 'leek'
+  | 'guitar'
+  | 'cocktail'
+  | 'wine';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -59,7 +66,7 @@ export interface PropContext {
 
 /** Props drawn BEHIND the person (bike, blanket, tray, kite string anchor). */
 export function drawPropBehind(ctx: Ctx, id: PropId, c: PropContext) {
-  const { x, y, dir } = c;
+  const { x, y, dir, frame } = c;
   switch (id) {
     case 'bike': {
       const bx = x + dir * 7;
@@ -70,6 +77,20 @@ export function drawPropBehind(ctx: Ctx, id: PropId, c: PropContext) {
       px(ctx, bx + 3, y - 6, 1, 3, P.cyan);
       px(ctx, bx + dir * 4, y - 9, 1, 2, P.black);
       px(ctx, bx - dir * 3, y - 8, 3, 1, P.black);
+      break;
+    }
+    case 'dog': {
+      // a happy dog on a lead, trotting beside its owner
+      const dx = x + dir * 8;
+      const wag = frame % 2;
+      px(ctx, dx - 4, y - 5, 7, 3, P.brown);
+      px(ctx, dx + dir * 3 - (dir < 0 ? 2 : 0), y - 7, 3, 3, P.brown);
+      px(ctx, dx + dir * 5 - (dir < 0 ? 0 : 0), y - 6, 1, 1, P.black);
+      px(ctx, dx - 4, y - 2, 1, 2, P.brown);
+      px(ctx, dx + 2, y - 2, 1, 2, P.brown);
+      px(ctx, dx - dir * 5 - (dir > 0 ? 0 : 0), y - 6 - wag, 1, 2, P.brown);
+      px(ctx, x + dir * 4, y - 9, 1, 1, P.red);
+      px(ctx, x + dir * 5, y - 8, 1, 1, P.red);
       break;
     }
     case 'blanket':
@@ -195,6 +216,37 @@ export function drawPropFront(ctx: Ctx, id: PropId, c: PropContext) {
     }
     case 'fan':
       px(ctx, hand.x - 1, hand.y - 4, 3, 3, frame % 2 ? P.pink : P.cyan);
+      break;
+    case 'camera':
+      // documentary camera on the shoulder
+      px(ctx, x + dir * 2 - 2, y - 19, 5, 3, P.black);
+      px(ctx, x + dir * 5 - (dir < 0 ? 1 : 0), y - 18, 2, 1, P.slate);
+      if (Math.floor(t * 2) % 2 === 0) px(ctx, x + dir * 2 - 2, y - 20, 1, 1, P.red);
+      break;
+    case 'croissant':
+      px(ctx, hand.x - 2, hand.y - 2, 4, 2, P.pastry);
+      px(ctx, hand.x - 3, hand.y - 1, 1, 1, P.pastry);
+      px(ctx, hand.x + 2, hand.y - 1, 1, 1, P.pastry);
+      break;
+    case 'leek':
+      px(ctx, hand.x, hand.y - 5, 1, 4, P.white);
+      px(ctx, hand.x, hand.y - 8, 1, 3, P.green);
+      px(ctx, hand.x - 1, hand.y - 9, 1, 2, P.green);
+      px(ctx, hand.x + 1, hand.y - 9, 1, 2, P.green);
+      break;
+    case 'guitar':
+      px(ctx, x - 3, y - 10, 5, 4, P.wood);
+      px(ctx, x - 2, y - 9, 2, 2, P.brown);
+      px(ctx, x + 2, y - 12, 4, 1, P.brown);
+      break;
+    case 'cocktail':
+      px(ctx, hand.x - 1, hand.y - 4, 3, 1, P.pink);
+      px(ctx, hand.x, hand.y - 3, 1, 2, P.pale);
+      px(ctx, hand.x - 1, hand.y - 1, 3, 1, P.pale);
+      break;
+    case 'wine':
+      px(ctx, hand.x - 1, hand.y - 4, 3, 2, P.wine);
+      px(ctx, hand.x, hand.y - 2, 1, 2, P.pale);
       break;
     case 'binoculars':
       px(ctx, raisedHand.x - 3, raisedHand.y - 1, 2, 2, P.black);

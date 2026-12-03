@@ -367,6 +367,10 @@ function armFor(prop: PropId): Arms['right'] | null {
     case 'fan':
     case 'torch':
     case 'point':
+    case 'croissant':
+    case 'leek':
+    case 'cocktail':
+    case 'wine':
       return 'mid';
     default:
       return null;
@@ -506,6 +510,7 @@ export function drawPerson(
   // torso
   px(ctx, x - 3, by - 14, 7, 7, top);
   px(ctx, x - 3, by - 8, 7, 1, shade(m.top));
+  if (m.stripes) for (let sx = x - 2; sx <= x + 2; sx += 2) px(ctx, sx, by - 14, 1, 6, P[m.stripes]);
   if (m.tie) px(ctx, x, by - 14, 1, 6, P[m.tie]);
 
   // arms
@@ -639,6 +644,18 @@ export function drawPerson(
       px(ctx, x - 3, hy, 7, 1, peak);
       px(ctx, x - 3, hy + 1, 1, 2, hair);
       px(ctx, x + 3, hy + 1, 1, 2, hair);
+      break;
+    }
+    case 'helmet': {
+      // road cycling helmet with vents and a chin strap
+      px(ctx, x - 3, hy - 2, 7, 2, P.helmet);
+      px(ctx, x - 2, hy - 3, 5, 1, P.helmet);
+      px(ctx, x - 1, hy - 2, 1, 1, P.black);
+      px(ctx, x + 1, hy - 2, 1, 1, P.black);
+      px(ctx, x - 3, hy, 1, 2, hair);
+      px(ctx, x + 3, hy, 1, 2, hair);
+      px(ctx, x - 3, hy + 2, 1, 2, P.black);
+      px(ctx, x + 3, hy + 2, 1, 2, P.black);
       break;
     }
     case 'cap-long': {

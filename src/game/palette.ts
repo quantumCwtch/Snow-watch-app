@@ -47,6 +47,10 @@ export const P = {
   jersey: '#1f6fd1',
   denim: '#a9c4dc',
   jumper: '#b8b8bc',
+  albiceleste: '#75aadb',
+  helmet: '#f0f0f0',
+  wine: '#7a1030',
+  pastry: '#d89a40',
 } as const;
 
 export type ColourName = keyof typeof P;

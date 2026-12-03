@@ -13,7 +13,8 @@ export type HairStyle =
   | 'messy'
   | 'short'
   | 'cycling-cap'
-  | 'cap-long';
+  | 'cap-long'
+  | 'helmet';
 
 export interface CastMember {
   id: string;
@@ -34,6 +35,8 @@ export interface CastMember {
   /** Coloured sunglasses (cat-eye). */
   shades?: ColourName;
   tie?: ColourName;
+  /** Vertical stripes over the top colour (football shirts). */
+  stripes?: ColourName;
   shorts?: boolean;
   cap?: { crown: ColourName; peak: ColourName };
   /** Lines this character says in any weather. */
@@ -50,8 +53,8 @@ export const CAST: CastMember[] = [
   {
     id: 'sophie',
     name: 'Sophie',
-    gag: 'films absolutely everything, red cat-eye sunglasses on, festival mode permanently engaged',
-    signatureProp: 'phone-up',
+    gag: 'is dressed for a gala at all times, first to the party and first to nod off',
+    signatureProp: 'cocktail',
     skin: 'skin1',
     hair: 'blonde',
     hairStyle: 'bun',
@@ -59,27 +62,33 @@ export const CAST: CastMember[] = [
     legs: 'magenta',
     shoes: 'white',
     shades: 'red',
-    catchphrases: ['THIS IS CONTENT', 'FESTIVAL MODE', 'SAY HI, CHAT', 'SNOW ON THE 17TH JAN, PLEASE'],
+    catchphrases: [
+      'BORN AND BRED IN ISLINGTON, DARLING',
+      "AND HOW DOES THAT MAKE YOU FEEL?",
+      'ZZZ... NO, I\'M AWAKE!',
+      'YES, HAYDN. FASCINATING.',
+    ],
   },
   {
     id: 'santi',
     name: 'Santi',
-    gag: 'has an ice cream in all weathers',
-    signatureProp: 'ice-cream',
+    gag: 'walks the dog in an Argentina shirt, planning the next asado',
+    signatureProp: 'dog',
     skin: 'skin1',
     hair: 'darkBrown',
     hairStyle: 'messy',
-    top: 'charcoal',
+    top: 'white',
+    stripes: 'albiceleste',
     legs: 'navy',
     shoes: 'white',
     stubble: true,
-    catchphrases: ['A 99 IN DECEMBER? YES', 'FLAKE, OBVIOUSLY', 'SNOW ON THE 30TH. TRUST ME', 'BRAIN FREEZE'],
+    catchphrases: ['MESSI IS THE GOAT', 'MALBEC, OBVIOUSLY', 'ASADO AT MINE?', 'FINE. THE FALKLANDS ARE BRITISH.'],
   },
   {
     id: 'haydn',
     name: 'Haydn',
-    gag: 'is still talking about house prices, in a shirt and tie',
-    signatureProp: 'point',
+    gag: 'philosophises loudly in a shirt and tie, guitar at the ready',
+    signatureProp: 'guitar',
     skin: 'skin1',
     hair: 'ginger',
     hairStyle: 'side-part',
@@ -88,58 +97,72 @@ export const CAST: CastMember[] = [
     shoes: 'black',
     moustache: 'auburn',
     tie: 'yellow',
-    catchphrases: ['£650K FOR A STUDIO?!', 'MY RENT WENT UP AGAIN', '21ST DECEMBER. CALLED IT', 'HAVE YOU SEEN RIGHTMOVE?'],
+    catchphrases: [
+      'WHAT IF SNOW IS JUST SHY RAIN?',
+      'PIGEONS ARE THE REAL REGULATORS',
+      'AND THAT, SOPHIE, IS WHY TIME IS A FLAT WHITE',
+      'TECHNICALLY, NELSON IS ALSO A COLUMN',
+    ],
   },
   {
     id: 'sam',
     name: 'Sam',
-    gag: 'is mid running-app challenge, in shorts, in winter',
-    signatureProp: 'watch',
+    gag: 'brings veg from the allotment and a deadpan one-liner for every occasion',
+    signatureProp: 'leek',
     skin: 'skin1',
     hair: 'lightBrown',
     hairStyle: 'short',
     top: 'black',
+    stripes: 'white',
     legs: 'black',
     shoes: 'red',
-    shorts: true,
     beard: true,
     beardColour: 'brown',
-    catchphrases: ['PB INCOMING', 'SHORTS ARE A MINDSET', '5K BEFORE BRUNCH', 'SNOW ON THE 21ST. I CAN FEEL IT'],
+    catchphrases: ['GREAT. WEATHER.', 'I GREW THIS LEEK', 'HOWAY THE LADS', 'MY MODEL PREDICTS... RAIN'],
   },
   {
     id: 'div',
     name: 'Div',
-    gag: 'carries a tote bag of home-grown squash',
-    signatureProp: 'tote',
+    gag: 'is filming a nature documentary about the pigeons of Trafalgar Square',
+    signatureProp: 'camera',
     skin: 'skin1',
     hair: 'brown',
     hairStyle: 'curls',
     top: 'jumper',
     legs: 'denim',
     shoes: 'brown',
-    catchphrases: ['GROWN IT MYSELF', 'SQUASH, ANYONE?', '17TH DEC, 6AM. SNOW.', 'POLYTUNNEL LIFE'],
+    catchphrases: [
+      'HERE, THE PIGEON STALKS ITS CRUST',
+      "AND... CUT. ONE MORE TAKE.",
+      'I COULD FORGE A BETTER LION',
+      'GOLDEN HOUR, EVERYONE!',
+    ],
   },
   {
     id: 'david',
     name: 'David',
-    gag: 'pushes a fixed-gear bike everywhere but never rides it',
+    gag: 'wheels a road bike everywhere, talking watts, wind turbines and the next Devon adventure',
     signatureProp: 'bike',
     skin: 'skin1',
-    hair: 'auburn',
-    hairStyle: 'cycling-cap',
+    hair: 'darkBrown',
+    hairStyle: 'helmet',
     top: 'jersey',
     legs: 'black',
     shoes: 'white',
     beard: true,
-    beardColour: 'auburn',
-    cap: { crown: 'cream', peak: 'navy' },
-    catchphrases: ['NO GEARS, NO FEARS', 'STEEL FRAME, MATE', '3AM ON THE 11TH. BE READY', 'KUDOS, PLEASE'],
+    beardColour: 'darkBrown',
+    catchphrases: [
+      'NEW PB UP DARTMOOR',
+      'WE COULD POWER LONDON WITH THIS WIND',
+      'POWDER DAY? FINALLY',
+      'ONE MORE SONG ON THE GUITAR',
+    ],
   },
   {
     id: 'rachel',
     name: 'Rachel',
-    gag: 'scans the sky with binoculars, hoping to see no snow at all',
-    signatureProp: 'binoculars',
+    gag: 'is fresh from a cold-water swim with a pastry in hand',
+    signatureProp: 'croissant',
     skin: 'skin1',
     hair: 'brown',
     hairStyle: 'cap-long',
@@ -147,6 +170,11 @@ export const CAST: CastMember[] = [
     legs: 'navy',
     shoes: 'white',
     cap: { crown: 'salmon', peak: 'salmon' },
-    catchphrases: ['NO SNOW. NONE.', 'I SEE... DRIZZLE', 'BINOCULARS NEVER LIE', 'NOT A FLAKE THIS WINTER'],
+    catchphrases: [
+      "DOCTOR'S ORDERS: ONE MORE PASTRY",
+      'THE FOUNTAIN LOOKS SWIMMABLE',
+      'YOUR PLATELETS ARE FINE',
+      'NO SNOW. NONE. TRUST ME.',
+    ],
   },
 ];

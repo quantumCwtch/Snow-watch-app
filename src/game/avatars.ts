@@ -61,11 +61,15 @@ function shade(hex: string): string {
 
 const DRAW: Record<string, (ctx: Ctx) => void> = {
   santi(ctx) {
-    base(ctx, { bg: '#2f6b4a', skin: SKIN.warm, shirt: '#4a4d55', smirk: true });
+    // Argentina shirt: sky-blue and white stripes; a glass of Malbec
+    base(ctx, { bg: '#2f6b4a', skin: SKIN.warm, shirt: '#ffffff', smirk: true });
+    for (let x = 4; x < 29; x += 4) {
+      r(ctx, x, 26, 2, 6, '#75aadb');
+    }
+    r(ctx, 13, 26, 6, 1, '#ffffff');
     const hair = '#3a2a20';
     r(ctx, 9, 6, 14, 4, hair);
     r(ctx, 10, 5, 11, 1, hair);
-    // messy fringe
     r(ctx, 10, 10, 3, 1, hair);
     r(ctx, 14, 10, 4, 1, hair);
     r(ctx, 19, 10, 2, 1, hair);
@@ -82,16 +86,15 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
       }
     }
     r(ctx, 14, 18, 4, 1, stub);
-    // backpack straps
-    r(ctx, 7, 26, 3, 6, '#b89a78');
-    r(ctx, 22, 26, 3, 6, '#b89a78');
-    // ice cream
-    r(ctx, 25, 21, 5, 4, '#ffffff');
-    r(ctx, 26, 20, 3, 1, '#ffffff');
-    r(ctx, 26, 25, 3, 5, '#d9a05b');
-    r(ctx, 27, 30, 1, 1, '#d9a05b');
-    r(ctx, 24, 27, 2, 3, SKIN.warm);
+    // Malbec
+    r(ctx, 25, 19, 5, 1, '#d8e0e8');
+    r(ctx, 25, 20, 5, 3, '#7a1030');
+    r(ctx, 26, 23, 3, 1, '#7a1030');
+    r(ctx, 27, 24, 1, 3, '#d8e0e8');
+    r(ctx, 26, 27, 3, 1, '#d8e0e8');
+    r(ctx, 24, 25, 2, 3, SKIN.warm);
   },
+
   haydn(ctx) {
     base(ctx, { bg: '#22356b', skin: SKIN.light, shirt: '#8fb4e8', grin: true });
     const hair = '#c98a52';
@@ -116,23 +119,30 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
     r(ctx, 22, 29, 3, 1, '#d4a020'); // gold watch
   },
   sam(ctx) {
+    // Newcastle stripes, headphones for the synths
     base(ctx, { bg: '#4a7a3a', skin: SKIN.light, shirt: '#1f2128' });
+    for (let x = 5; x < 28; x += 4) r(ctx, x, 26, 2, 6, '#f4f4f4');
     const hair = '#8a6240';
     r(ctx, 10, 6, 12, 3, hair);
     r(ctx, 9, 8, 1, 4, hair);
     r(ctx, 22, 8, 1, 4, hair);
     r(ctx, 12, 12, 3, 1, hair);
     r(ctx, 17, 12, 3, 1, hair);
+    // headphones
+    r(ctx, 10, 5, 12, 1, '#1a1a1f');
+    r(ctx, 8, 6, 2, 1, '#1a1a1f');
+    r(ctx, 22, 6, 2, 1, '#1a1a1f');
+    r(ctx, 7, 12, 3, 5, '#1a1a1f');
+    r(ctx, 22, 12, 3, 5, '#1a1a1f');
+    r(ctx, 8, 7, 1, 5, '#1a1a1f');
+    r(ctx, 23, 7, 1, 5, '#1a1a1f');
     // short beard
     r(ctx, 10, 18, 2, 4, '#6b4a30');
     r(ctx, 20, 18, 2, 4, '#6b4a30');
     r(ctx, 12, 21, 8, 2, '#6b4a30');
     r(ctx, 13, 18, 6, 1, '#6b4a30');
-    // jacket zip and collar
-    r(ctx, 15, 27, 1, 5, '#55585f');
-    r(ctx, 11, 25, 3, 2, '#2c2f37');
-    r(ctx, 18, 25, 3, 2, '#2c2f37');
   },
+
   div(ctx) {
     base(ctx, { bg: '#6b4a2a', skin: SKIN.light, shirt: '#b8b8bc', grin: true });
     const hair = '#8c5e3c';
@@ -143,7 +153,6 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
     r(ctx, 24, 10, 1, 10, hair);
     r(ctx, 11, 9, 4, 1, hair);
     r(ctx, 18, 9, 3, 1, hair);
-    // curls
     r(ctx, 7, 21, 2, 2, hair);
     r(ctx, 23, 21, 2, 2, hair);
     r(ctx, 9, 7, 1, 1, '#a87650');
@@ -151,35 +160,45 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
     r(ctx, 8, 16, 1, 1, '#a87650');
     r(ctx, 12, 12, 3, 1, hair);
     r(ctx, 17, 12, 3, 1, hair);
-    // pumpkin
-    r(ctx, 23, 26, 7, 5, '#e07a2e');
-    r(ctx, 24, 25, 5, 1, '#e07a2e');
-    r(ctx, 26, 26, 1, 5, '#c0601e');
-    r(ctx, 26, 23, 1, 2, '#4a7a2a');
+    // documentary film camera
+    r(ctx, 22, 24, 8, 6, '#1a1a1f');
+    r(ctx, 22, 22, 3, 2, '#1a1a1f');
+    r(ctx, 26, 22, 3, 2, '#1a1a1f');
+    r(ctx, 19, 26, 3, 3, '#33333a');
+    r(ctx, 20, 27, 1, 1, '#73eff7');
+    r(ctx, 28, 25, 1, 1, '#d6303c');
   },
+
   david(ctx) {
     base(ctx, { bg: '#4a8ad6', skin: SKIN.tan, shirt: '#1f6fd1' });
-    // cycling cap: cream crown, navy peak
-    r(ctx, 9, 5, 14, 4, '#ece3c8');
-    r(ctx, 10, 4, 12, 1, '#ece3c8');
-    r(ctx, 9, 8, 14, 1, '#2b3a7a');
-    r(ctx, 8, 9, 16, 2, '#2b3a7a');
-    r(ctx, 12, 6, 6, 1, '#2b3a7a'); // logo text
-    r(ctx, 12, 12, 3, 1, '#7a4a2a');
-    r(ctx, 17, 12, 3, 1, '#7a4a2a');
-    // full auburn beard
-    const beard = '#a0562a';
-    r(ctx, 10, 15, 1, 6, beard);
-    r(ctx, 21, 15, 1, 6, beard);
-    r(ctx, 10, 19, 12, 4, beard);
-    r(ctx, 11, 23, 10, 1, beard);
-    r(ctx, 13, 18, 6, 1, beard);
+    const hair = '#3a2a20';
+    r(ctx, 9, 10, 1, 5, hair);
+    r(ctx, 22, 10, 1, 5, hair);
+    // road cycling helmet: white shell, dark vents, chin strap
+    r(ctx, 9, 5, 14, 5, '#f0f0f0');
+    r(ctx, 11, 4, 10, 1, '#f0f0f0');
+    r(ctx, 8, 8, 16, 2, '#f0f0f0');
+    r(ctx, 11, 5, 2, 2, '#2a2a30');
+    r(ctx, 15, 5, 2, 2, '#2a2a30');
+    r(ctx, 19, 5, 2, 2, '#2a2a30');
+    r(ctx, 8, 10, 16, 1, '#1f6fd1');
+    r(ctx, 9, 11, 1, 8, '#2a2a30');
+    r(ctx, 22, 11, 1, 8, '#2a2a30');
+    r(ctx, 12, 12, 3, 1, hair);
+    r(ctx, 17, 12, 3, 1, hair);
+    // full dark brown beard
+    r(ctx, 10, 15, 1, 6, hair);
+    r(ctx, 21, 15, 1, 6, hair);
+    r(ctx, 10, 19, 12, 4, hair);
+    r(ctx, 11, 23, 10, 1, hair);
+    r(ctx, 13, 18, 6, 1, hair);
     r(ctx, 14, 20, 4, 1, '#7a2a2a');
     // jersey: zip and darker shoulder panels
     r(ctx, 15, 25, 1, 7, '#154f99');
     r(ctx, 5, 26, 5, 2, '#154f99');
     r(ctx, 22, 26, 5, 2, '#154f99');
   },
+
   rachel(ctx) {
     base(ctx, { bg: '#3fa0a8', skin: SKIN.light, shirt: '#a9c4dc', grin: true });
     const hair = '#7a4e30';
@@ -197,12 +216,13 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
     r(ctx, 8, 26, 4, 6, '#1a1a1f');
     r(ctx, 20, 26, 4, 6, '#1a1a1f');
     r(ctx, 9, 28, 1, 2, '#e04040');
-    // binoculars
-    r(ctx, 23, 21, 3, 5, '#1a1a1f');
-    r(ctx, 27, 21, 3, 5, '#1a1a1f');
-    r(ctx, 26, 22, 1, 2, '#33333a');
-    r(ctx, 23, 21, 3, 1, '#55555f');
-    r(ctx, 27, 21, 3, 1, '#55555f');
+    // a croissant, naturally
+    r(ctx, 22, 23, 7, 3, '#d89a40');
+    r(ctx, 21, 24, 1, 2, '#d89a40');
+    r(ctx, 29, 24, 1, 2, '#d89a40');
+    r(ctx, 24, 23, 1, 3, '#b87a28');
+    r(ctx, 27, 23, 1, 3, '#b87a28');
+    r(ctx, 23, 22, 5, 1, '#e8b060');
     r(ctx, 24, 26, 3, 2, SKIN.light);
   },
   sophie(ctx) {

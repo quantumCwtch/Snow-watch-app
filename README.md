@@ -17,15 +17,15 @@ The joke only works if the weather is true, so accuracy comes first. The app use
 | `tests/` | Vitest unit tests, with real fixtures in `tests/fixtures/` |
 | `.github/workflows/` | `observe.yml` (hourly pipeline), `pages.yml` (deploy), `ci.yml` (tests) |
 
-The seven characters are the seven friends behind the snow bets: Div, Haydn, Santi, David, Sophie, Sam and Rachel. Each is drawn to match their photo, and their 32×32 avatars are in `src/game/avatars.ts`. No photos are stored. Each has a running gag:
+The seven characters are the seven friends behind the snow bets. Each is drawn to match their photo, and their 32×32 avatars are in `src/game/avatars.ts`. No photos are stored. Their personas, running gags and lines live in `src/game/cast.ts` and `src/lib/bets.ts`:
 
-- Sophie films everything in red cat-eye sunglasses.
-- Santi has an ice cream in all weathers.
-- Haydn talks house prices in a shirt and tie.
-- Sam runs in shorts.
-- Div carries a tote of home-grown squash.
-- David pushes a fixed-gear bike.
-- Rachel scans the sky with binoculars.
+- **Div:** film-maker, filming a nature documentary about the pigeons.
+- **Haydn:** philosopher and singer in a shirt and tie, guitar to hand.
+- **Santi:** in an Argentina shirt, walking the dog and planning an asado.
+- **David:** road cyclist in a helmet, talking energy tech and Devon adventures.
+- **Sophie:** glamorous, quick-witted, first to the party and first to nod off.
+- **Sam:** allotment veg, synths, Newcastle stripes and deadpan one-liners.
+- **Rachel:** fresh from a swim, pastry in hand.
 
 **Bet spotlight on the game screen:**
 
