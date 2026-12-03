@@ -206,25 +206,57 @@ const DRAW: Record<string, (ctx: Ctx) => void> = {
     r(ctx, 24, 26, 3, 2, SKIN.light);
   },
   sophie(ctx) {
-    // Mystery player until a photo is supplied.
-    r(ctx, 0, 0, 32, 32, '#5a3a7a');
-    r(ctx, 10, 7, 12, 16, '#2a1c3a');
-    r(ctx, 9, 10, 14, 10, '#2a1c3a');
-    r(ctx, 13, 22, 6, 5, '#2a1c3a');
-    r(ctx, 5, 26, 22, 6, '#2a1c3a');
-    r(ctx, 3, 28, 26, 4, '#2a1c3a');
-    // "?"
-    const q = '#ffcd75';
-    r(ctx, 14, 10, 4, 1, q);
-    r(ctx, 13, 11, 1, 2, q);
-    r(ctx, 18, 11, 1, 3, q);
-    r(ctx, 16, 14, 2, 1, q);
-    r(ctx, 15, 15, 2, 2, q);
-    r(ctx, 15, 18, 2, 2, q);
+    // sleeveless magenta top: bare shoulders with straps and a V-neck
+    base(ctx, { bg: '#4a8a3a', skin: SKIN.light, shirt: '#c8285a', grin: true });
+    r(ctx, 3, 28, 7, 4, SKIN.light);
+    r(ctx, 22, 28, 7, 4, SKIN.light);
+    r(ctx, 5, 26, 4, 2, SKIN.light);
+    r(ctx, 23, 26, 4, 2, SKIN.light);
+    r(ctx, 9, 26, 2, 6, '#c8285a');
+    r(ctx, 21, 26, 2, 6, '#c8285a');
+    r(ctx, 13, 26, 6, 2, SKIN.light);
+    r(ctx, 14, 28, 4, 1, SKIN.light);
+    // beaded necklace with triangle pendants
+    r(ctx, 12, 26, 1, 1, '#8a8a78');
+    r(ctx, 19, 26, 1, 1, '#8a8a78');
+    r(ctx, 13, 27, 6, 1, '#8a8a78');
+    r(ctx, 14, 28, 1, 1, '#5a5a48');
+    r(ctx, 16, 28, 1, 2, '#5a5a48');
+    r(ctx, 18, 28, 1, 1, '#5a5a48');
+    // blonde hair pulled back, with loose wisps
+    const hair = '#d8b878';
+    r(ctx, 10, 6, 12, 3, hair);
+    r(ctx, 11, 5, 10, 1, hair);
+    r(ctx, 9, 8, 1, 7, hair);
+    r(ctx, 22, 8, 1, 7, hair);
+    r(ctx, 8, 14, 1, 5, '#c8a868');
+    r(ctx, 23, 13, 1, 4, '#c8a868');
+    r(ctx, 13, 7, 1, 1, '#b89858');
+    // red cat-eye sunglasses
+    r(ctx, 11, 13, 10, 1, '#d82020');
+    r(ctx, 11, 14, 4, 2, '#d82020');
+    r(ctx, 17, 14, 4, 2, '#d82020');
+    r(ctx, 12, 14, 2, 1, '#3a2a3a');
+    r(ctx, 18, 14, 2, 1, '#3a2a3a');
+    r(ctx, 10, 12, 1, 1, '#d82020');
+    r(ctx, 21, 12, 1, 1, '#d82020');
+    // nose ring and gold hoops
+    r(ctx, 16, 18, 1, 1, '#d0d0d8');
+    r(ctx, 9, 17, 1, 1, '#e0a020');
+    r(ctx, 22, 17, 1, 1, '#e0a020');
   },
 };
 
 export const AVATAR_IDS = Object.keys(DRAW);
+
+/** Draw a portrait into another canvas (e.g. the game screen) at an integer scale. */
+export function drawAvatarAt(ctx: Ctx, id: string, x: number, y: number, scale = 1) {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(scale, scale);
+  (DRAW[id] ?? DRAW.sophie)(ctx);
+  ctx.restore();
+}
 
 /** A pixelated <canvas> portrait, displayed at `size` CSS pixels. */
 export function avatarCanvas(id: string, size = 64, label?: string): HTMLCanvasElement {

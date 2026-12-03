@@ -4,6 +4,7 @@
 import { renderScene, type HudInfo } from './renderer';
 import { renderSpecial, type SpecialScreen, type ScreenOptions } from './screens';
 import { W, H, type ScenePlan } from './scene';
+import type { Spotlight } from '../lib/bets';
 
 interface SceneState {
   kind: 'scene';
@@ -11,6 +12,8 @@ interface SceneState {
   night: boolean;
   hud: HudInfo | null;
   preview: boolean;
+  previewNote?: string;
+  spotlight: Spotlight | null;
 }
 interface SpecialState {
   kind: 'special';
@@ -63,11 +66,18 @@ export class Stage {
     if (onStart) setTimeout(() => this.startBtn.focus({ preventScroll: true }), 50);
   }
 
-  showScene(plan: ScenePlan, night: boolean, hud: HudInfo | null, preview: boolean) {
-    this.state = { kind: 'scene', plan, night, hud, preview };
+  showScene(plan: ScenePlan, night: boolean, hud: HudInfo | null, preview: boolean, spotlight: Spotlight | null = null, previewNote?: string) {
+    this.state = { kind: 'scene', plan, night, hud, preview, spotlight, previewNote };
     this.startBtn.hidden = true;
     this.onStart = null;
     this.restart();
+  }
+
+  /** Update the spotlight on the current scene (bets load after the scene starts). */
+  setSpotlight(spotlight: Spotlight | null) {
+    if (this.state?.kind !== 'scene') return;
+    this.state = { ...this.state, spotlight };
+    if (this.reduced) this.restart();
   }
 
   private restart() {
@@ -86,7 +96,7 @@ export class Stage {
     if (!s) return;
     this.ctx.save();
     if (s.kind === 'scene') {
-      renderScene(this.ctx, { plan: s.plan, t, night: s.night, reducedMotion: this.reduced, hud: s.hud, preview: s.preview });
+      renderScene(this.ctx, { plan: s.plan, t, night: s.night, reducedMotion: this.reduced, hud: s.hud, preview: s.preview, previewNote: s.previewNote, spotlight: s.spotlight });
     } else {
       renderSpecial(this.ctx, s.screen, { ...s.opts, t, reducedMotion: this.reduced });
     }

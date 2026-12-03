@@ -83,7 +83,7 @@ export const ACTIVITIES: Record<SceneCategory, Activity[]> = {
     A('raindrop-video', '{n} films raindrops in the fountain', 'activity', 'fountain-left', 'phone-up', 'SO CALMING'),
     A('weather-app', '{n} checks the radar every 30 seconds', 'activity', 'lions', 'phone-up', 'STOPS AT 3, APPARENTLY'),
     A('shared-umbrella', '{n} shares an umbrella, badly', 'huddle', 'plaza', 'umbrella', 'YOU HAVE ALL OF IT'),
-    A('soggy-loaf', '{n} protects the sourdough at all costs', 'shiver', 'steps', 'tote', 'NOT THE BREAD'),
+    A('soggy-squash', '{n} protects a tote of home-grown squash at all costs', 'shiver', 'steps', 'tote', 'NOT THE SQUASH'),
     A('jog-anyway', '{n} jogs in the drizzle', 'jog', 'plaza-front', undefined, 'REFRESHING!'),
   ],
   fog: [
@@ -101,7 +101,7 @@ export const ACTIVITIES: Record<SceneCategory, Activity[]> = {
   wind: [
     A('hat-chase', '{n} chases a runaway hat', 'jog', 'plaza', 'hat-flying', 'COME BACK!'),
     A('kite-fail', "{n}'s kite will not fly (somehow)", 'activity', 'plaza', 'kite', 'IT IS LITERALLY WINDY'),
-    A('tote-escape', "{n}'s tote bag makes a break for it", 'jog', 'plaza-front', 'bag-escaping', 'MY SOURDOUGH!'),
+    A('tote-escape', "{n}'s tote bag makes a break for it", 'jog', 'plaza-front', 'bag-escaping', 'MY SQUASH!'),
     A('hair-chaos', "{n}'s hair has a mind of its own", 'shiver', 'steps', undefined, 'I CANNOT SEE'),
     A('lean', '{n} leans into the wind at 45 degrees', 'walk', 'plaza', undefined, 'WALKING ON THE MOON'),
     A('umbrella-flip', "{n}'s umbrella flips instantly", 'react', 'plaza-front', 'umbrella-inside', 'FOUR POUNDS, WASTED'),

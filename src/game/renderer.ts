@@ -7,6 +7,8 @@ import type { Anim } from './activities';
 import type { ScenePlan, PlacedCharacter } from './scene';
 import { W, H } from './scene';
 import { createRng } from '../lib/rng';
+import { drawAvatarAt } from './avatars';
+import type { Spotlight } from '../lib/bets';
 
 export interface HudInfo {
   temperature: string;
@@ -24,6 +26,55 @@ export interface RenderOptions {
   panic?: boolean;
   /** Hide the ticker (e.g. for archive thumbnails). */
   ticker?: boolean;
+  /** Second watermark line; defaults to the sample-data warning. */
+  previewNote?: string;
+  /** A bet owner shown large on screen (bet day, winning window or winner). */
+  spotlight?: Spotlight | null;
+}
+
+/** Screen area used by the spotlight, so speech bubbles avoid it. */
+function spotlightRect(s: Spotlight): [number, number, number, number] {
+  const big = s.mode !== 'window';
+  return big ? [2, 15, 72, 92] : [2, 15, 40, 60];
+}
+
+function drawSpotlight(ctx: Ctx, s: Spotlight, t: number, still: boolean) {
+  const big = s.mode !== 'window';
+  const scale = big ? 2 : 1;
+  const size = 32 * scale;
+  const bob = still || !big ? 0 : Math.round(Math.sin(t * 3)) ; // gentle bounce
+  const x = 6;
+  const y = 18 + bob;
+  // frame: gold for bet day / winner (alternating at most twice a second), cyan for window
+  const frame = big ? (still || Math.floor(t * 2) % 2 === 0 ? P.yellow : P.gold) : P.cyan;
+  px(ctx, x - 3, y - 3, size + 6, size + 6, P.black);
+  px(ctx, x - 2, y - 2, size + 4, size + 4, frame);
+  drawAvatarAt(ctx, s.id, x, y, scale);
+  // caption under the portrait
+  const cap = s.caption;
+  const cw = textWidth(cap);
+  px(ctx, x - 3, y + size + 4, Math.max(cw + 6, size + 6), 10, P.black);
+  drawText(ctx, cap, x, y + size + 6, big ? P.yellow : P.cyan);
+  // speech bubble to the right, lines in rotation
+  const line = s.lines[still ? 0 : Math.floor(t / 3.5) % s.lines.length];
+  const lines = wrapText(line, big ? 150 : 130);
+  const bw = Math.max(...lines.map((l) => textWidth(l))) + 8;
+  const bh = lines.length * 9 + 5;
+  const bx = x + size + 8;
+  const by = y + 2;
+  px(ctx, bx, by, bw, bh, P.white);
+  px(ctx, bx, by + bh, bw, 1, P.grey);
+  px(ctx, bx - 3, by + 5, 3, 3, P.white);
+  lines.forEach((l, i) => drawText(ctx, l, bx + 4, by + 3 + i * 9, s.mode === 'bet-day' ? P.darkRed : P.ink));
+  if (big && !still) {
+    // falling-snow wish sparkles around the portrait
+    for (let i = 0; i < 6; i++) {
+      const sx = x - 2 + ((i * 13 + Math.floor(t * 20)) % (size + 4));
+      const sy = y - 2 + ((i * 29 + Math.floor(t * 14)) % (size + 4));
+      if (sx < x || sx > x + size - 1 || sy < y || sy > y + size - 1) continue;
+      if ((i + Math.floor(t * 2)) % 3 === 0) px(ctx, sx, sy, 1, 1, P.white);
+    }
+  }
 }
 
 type Ctx = CanvasRenderingContext2D;
@@ -304,6 +355,7 @@ function armFor(prop: PropId): Arms['right'] | null {
     case 'umbrella':
     case 'umbrella-inside':
     case 'snowball':
+    case 'binoculars':
       return 'up';
     case 'phone-high':
     case 'kite':
@@ -314,6 +366,7 @@ function armFor(prop: PropId): Arms['right'] | null {
     case 'ice-cream':
     case 'fan':
     case 'torch':
+    case 'point':
       return 'mid';
     default:
       return null;
@@ -444,11 +497,16 @@ export function drawPerson(
     px(ctx, x + 1 + spread, by - 7, 2, 6 - rLift, leg);
     px(ctx, x - 2 - spread, by - 1 - lLift, 2, 1, shoe);
     px(ctx, x + 1 + spread, by - 1 - rLift, 2, 1, shoe);
+    if (m.shorts) {
+      px(ctx, x - 2 - spread, by - 4, 2, 3 - lLift, skin);
+      px(ctx, x + 1 + spread, by - 4, 2, 3 - rLift, skin);
+    }
   }
 
   // torso
   px(ctx, x - 3, by - 14, 7, 7, top);
   px(ctx, x - 3, by - 8, 7, 1, shade(m.top));
+  if (m.tie) px(ctx, x, by - 14, 1, 6, P[m.tie]);
 
   // arms
   const drawArm = (side: 1 | -1, kind: string) => {
@@ -500,10 +558,27 @@ export function drawPerson(
     px(ctx, x - 2, hy + 2, 2, 1, P.black);
     px(ctx, x + 1, hy + 2, 2, 1, P.black);
   }
+  if (m.shades) {
+    // cat-eye sunglasses: coloured frames, dark lenses, flicked corners
+    px(ctx, x - 2, hy + 2, 5, 1, P[m.shades]);
+    px(ctx, x - 2, hy + 2, 2, 1, P.ink);
+    px(ctx, x + 1, hy + 2, 2, 1, P.ink);
+    px(ctx, x - 3, hy + 1, 1, 1, P[m.shades]);
+    px(ctx, x + 3, hy + 1, 1, 1, P[m.shades]);
+  }
   if (m.beard) {
-    px(ctx, x - 2, hy + 3, 5, 2, hair);
+    const bc = m.beardColour ? P[m.beardColour] : hair;
+    px(ctx, x - 2, hy + 3, 5, 2, bc);
     px(ctx, x, hy + 3, 1, 1, skin);
   }
+  if (m.stubble) {
+    px(ctx, x - 2, hy + 4, 1, 1, P.stoneDark);
+    px(ctx, x, hy + 4, 1, 1, P.stoneDark);
+    px(ctx, x + 2, hy + 4, 1, 1, P.stoneDark);
+    px(ctx, x - 1, hy + 3, 1, 1, P.stoneDark);
+    px(ctx, x + 1, hy + 3, 1, 1, P.stoneDark);
+  }
+  if (m.moustache) px(ctx, x - 1, hy + 3, 3, 1, P[m.moustache]);
   // hair styles (distinct silhouettes)
   switch (m.hairStyle) {
     case 'bun':
@@ -543,6 +618,37 @@ export function drawPerson(
       px(ctx, x - 2, hy - 1, 5, 1, hair);
       px(ctx, x - 3, hy - 1, 3, 2, hair);
       break;
+    case 'messy':
+      px(ctx, x - 2, hy - 1, 5, 2, hair);
+      px(ctx, x - 3, hy - 1, 1, 3, hair);
+      px(ctx, x + 3, hy - 1, 1, 2, hair);
+      px(ctx, x - 2, hy, 2, 1, hair);
+      px(ctx, x + 1, hy, 1, 1, hair);
+      px(ctx, x - 1, hy - 2, 1, 1, hair);
+      px(ctx, x + 1, hy - 2, 1, 1, hair);
+      break;
+    case 'short':
+      px(ctx, x - 2, hy - 1, 5, 2, hair);
+      px(ctx, x - 3, hy, 1, 2, hair);
+      px(ctx, x + 3, hy, 1, 2, hair);
+      break;
+    case 'cycling-cap': {
+      const crown = m.cap ? P[m.cap.crown] : P.cream;
+      const peak = m.cap ? P[m.cap.peak] : P.navy;
+      px(ctx, x - 2, hy - 2, 5, 2, crown);
+      px(ctx, x - 3, hy, 7, 1, peak);
+      px(ctx, x - 3, hy + 1, 1, 2, hair);
+      px(ctx, x + 3, hy + 1, 1, 2, hair);
+      break;
+    }
+    case 'cap-long': {
+      const crown = m.cap ? P[m.cap.crown] : P.salmon;
+      px(ctx, x - 2, hy - 2, 5, 2, crown);
+      px(ctx, x + (dir > 0 ? 2 : -4), hy - 1, 3, 1, m.cap ? P[m.cap.peak] : crown);
+      px(ctx, x - 3, hy, 1, 6, hair);
+      px(ctx, x + 3, hy, 1, 6, hair);
+      break;
+    }
   }
 
   drawPropFront(ctx, prop, ctxProp);
@@ -780,8 +886,9 @@ export function renderScene(ctx: Ctx, o: RenderOptions) {
     px(ctx, 227, 18, 2, 8, P.yellow);
   }
 
-  const taken: Rect[] = [];
+  const taken: Rect[] = o.spotlight ? [spotlightRect(o.spotlight)] : [];
   bubbles.forEach((b) => b(taken));
+  if (o.spotlight) drawSpotlight(ctx, o.spotlight, t, still);
 
   // HUD chip (top-left) and ticker (bottom)
   if (o.hud) {
@@ -803,6 +910,6 @@ export function renderScene(ctx: Ctx, o: RenderOptions) {
 
   if (o.preview) {
     drawText(ctx, 'PREVIEW', W - 4, 4, P.red, 2, { align: 'right', shadow: P.black });
-    drawText(ctx, 'SAMPLE DATA - NOT REAL WEATHER', W / 2, 172, P.yellow, 1, { align: 'centre', shadow: P.black });
+    drawText(ctx, o.previewNote ?? 'SAMPLE DATA - NOT REAL WEATHER', W / 2, 172, P.yellow, 1, { align: 'centre', shadow: P.black });
   }
 }

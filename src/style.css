@@ -231,3 +231,7 @@ details summary { cursor: pointer; color: var(--link); margin: 8px 0; }
 .bet-unlikely { color: #ffcd75; }
 .bet-not-looking-good, .bet-lost { color: #ff6b6b; }
 .bet-state-lost { opacity: 0.75; }
+
+.bet-countdown { color: var(--accent); font-weight: 700; }
+.bet-banner { background: #8a1c2c; color: #fff; border: 3px dashed var(--accent); padding: 6px 10px; font-weight: 700; }
+.bet-window { color: var(--link); font-weight: 700; }

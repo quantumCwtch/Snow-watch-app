@@ -1,8 +1,19 @@
-// The seven millennials. All original characters.
+// The seven friends: original pixel-art versions of the real people behind the bets.
 import type { ColourName } from './palette';
 import type { PropId } from './props';
 
-export type HairStyle = 'bun' | 'beanie' | 'cap' | 'headphones' | 'headband' | 'curls' | 'side-part';
+export type HairStyle =
+  | 'bun'
+  | 'beanie'
+  | 'cap'
+  | 'headphones'
+  | 'headband'
+  | 'curls'
+  | 'side-part'
+  | 'messy'
+  | 'short'
+  | 'cycling-cap'
+  | 'cap-long';
 
 export interface CastMember {
   id: string;
@@ -16,109 +27,126 @@ export interface CastMember {
   legs: ColourName;
   shoes: ColourName;
   beard?: boolean;
+  beardColour?: ColourName;
+  stubble?: boolean;
+  moustache?: ColourName;
   glasses?: boolean;
+  /** Coloured sunglasses (cat-eye). */
+  shades?: ColourName;
+  tie?: ColourName;
+  shorts?: boolean;
+  cap?: { crown: ColourName; peak: ColourName };
   /** Lines this character says in any weather. */
   catchphrases: string[];
 }
 
 /**
- * The seven names. Each day the names rotate around the cast (seeded by the date),
- * so everyone takes a turn as the filmer, the flat-white drinker, the cyclist and so on.
+ * The seven real-life friends, drawn to match their photos (and their pixel-art
+ * avatars in src/game/avatars.ts). Each keeps the same name and look every day.
  */
-export const NAMES = ['Haydn', 'Sophie', 'Santi', 'Rachel', 'David', 'Sam', 'Div'] as const;
+export const NAMES = ['Div', 'Haydn', 'Santi', 'David', 'Sophie', 'Sam', 'Rachel'] as const;
 
 export const CAST: CastMember[] = [
   {
-    id: 'saff',
-    name: 'Haydn',
-    gag: 'films absolutely everything for their followers',
+    id: 'sophie',
+    name: 'Sophie',
+    gag: 'films absolutely everything, red cat-eye sunglasses on, festival mode permanently engaged',
     signatureProp: 'phone-up',
     skin: 'skin1',
-    hair: 'gold',
+    hair: 'blonde',
     hairStyle: 'bun',
-    top: 'pink',
-    legs: 'ink',
+    top: 'magenta',
+    legs: 'magenta',
     shoes: 'white',
-    catchphrases: ['THIS IS CONTENT', 'LIKE AND SUBSCRIBE', 'GOING LIVE!', 'SAY HI, CHAT'],
+    shades: 'red',
+    catchphrases: ['THIS IS CONTENT', 'FESTIVAL MODE', 'SAY HI, CHAT', 'SNOW ON THE 17TH JAN, PLEASE'],
   },
   {
-    id: 'jasper',
-    name: 'Sophie',
-    gag: 'has an oat milk flat white in all weathers',
-    signatureProp: 'cup',
-    skin: 'skin2',
-    hair: 'brown',
-    hairStyle: 'beanie',
-    top: 'darkGreen',
-    legs: 'slate',
-    shoes: 'brown',
-    beard: true,
-    catchphrases: ['OAT, OBVIOUSLY', 'FLAT WHITE NO. 4', 'IS THIS SINGLE ORIGIN?', 'EXTRA HOT, PLEASE'],
-  },
-  {
-    id: 'kit',
+    id: 'santi',
     name: 'Santi',
-    gag: 'pushes a fixed-gear bike everywhere but never rides it',
-    signatureProp: 'bike',
-    skin: 'skin3',
-    hair: 'black',
-    hairStyle: 'cap',
-    top: 'orange',
+    gag: 'has an ice cream in all weathers',
+    signatureProp: 'ice-cream',
+    skin: 'skin1',
+    hair: 'darkBrown',
+    hairStyle: 'messy',
+    top: 'charcoal',
+    legs: 'navy',
+    shoes: 'white',
+    stubble: true,
+    catchphrases: ['A 99 IN DECEMBER? YES', 'FLAKE, OBVIOUSLY', 'SNOW ON THE 30TH. TRUST ME', 'BRAIN FREEZE'],
+  },
+  {
+    id: 'haydn',
+    name: 'Haydn',
+    gag: 'is still talking about house prices, in a shirt and tie',
+    signatureProp: 'point',
+    skin: 'skin1',
+    hair: 'ginger',
+    hairStyle: 'side-part',
+    top: 'shirtBlue',
     legs: 'navy',
     shoes: 'black',
-    catchphrases: ['NO GEARS, NO FEARS', 'BRAKES ARE A MINDSET', 'IT IS A LIFESTYLE', 'STEEL FRAME, MATE'],
+    moustache: 'auburn',
+    tie: 'yellow',
+    catchphrases: ['£650K FOR A STUDIO?!', 'MY RENT WENT UP AGAIN', '21ST DECEMBER. CALLED IT', 'HAVE YOU SEEN RIGHTMOVE?'],
   },
   {
-    id: 'priya',
-    name: 'Rachel',
-    gag: 'is forever hunting for one bar of phone signal',
-    signatureProp: 'phone-high',
-    skin: 'skin3',
-    hair: 'ink',
-    hairStyle: 'headphones',
-    top: 'purple',
-    legs: 'dark',
-    shoes: 'white',
-    catchphrases: ['ONE BAR!', 'NO SIGNAL AGAIN', 'CAN YOU HEAR ME NOW?', 'SEARCHING...'],
-  },
-  {
-    id: 'dev',
-    name: 'David',
-    gag: 'is mid running-app challenge and will not stop',
+    id: 'sam',
+    name: 'Sam',
+    gag: 'is mid running-app challenge, in shorts, in winter',
     signatureProp: 'watch',
-    skin: 'skin4',
-    hair: 'black',
-    hairStyle: 'headband',
-    top: 'lime',
+    skin: 'skin1',
+    hair: 'lightBrown',
+    hairStyle: 'short',
+    top: 'black',
     legs: 'black',
     shoes: 'red',
-    catchphrases: ['PB INCOMING', '5K BEFORE BRUNCH', 'STREAK DAY 400', 'DID MY WATCH LOG THAT?'],
+    shorts: true,
+    beard: true,
+    beardColour: 'brown',
+    catchphrases: ['PB INCOMING', 'SHORTS ARE A MINDSET', '5K BEFORE BRUNCH', 'SNOW ON THE 21ST. I CAN FEEL IT'],
   },
   {
-    id: 'flo',
-    name: 'Sam',
-    gag: 'carries a tote bag full of sourdough',
+    id: 'div',
+    name: 'Div',
+    gag: 'carries a tote bag of home-grown squash',
     signatureProp: 'tote',
     skin: 'skin1',
-    hair: 'orange',
+    hair: 'brown',
     hairStyle: 'curls',
-    top: 'yellow',
-    legs: 'blue',
+    top: 'jumper',
+    legs: 'denim',
     shoes: 'brown',
-    catchphrases: ['MY STARTER IS CALLED KEVIN', 'FRESH FROM THE OVEN', 'CRUMB SHOT!', 'NAMED MY LOAF'],
+    catchphrases: ['GROWN IT MYSELF', 'SQUASH, ANYONE?', '17TH DEC, 6AM. SNOW.', 'POLYTUNNEL LIFE'],
   },
   {
-    id: 'tom',
-    name: 'Div',
-    gag: 'is still talking about house prices',
-    signatureProp: 'none',
+    id: 'david',
+    name: 'David',
+    gag: 'pushes a fixed-gear bike everywhere but never rides it',
+    signatureProp: 'bike',
+    skin: 'skin1',
+    hair: 'auburn',
+    hairStyle: 'cycling-cap',
+    top: 'jersey',
+    legs: 'black',
+    shoes: 'white',
+    beard: true,
+    beardColour: 'auburn',
+    cap: { crown: 'cream', peak: 'navy' },
+    catchphrases: ['NO GEARS, NO FEARS', 'STEEL FRAME, MATE', '3AM ON THE 11TH. BE READY', 'KUDOS, PLEASE'],
+  },
+  {
+    id: 'rachel',
+    name: 'Rachel',
+    gag: 'scans the sky with binoculars, hoping to see no snow at all',
+    signatureProp: 'binoculars',
     skin: 'skin1',
     hair: 'brown',
-    hairStyle: 'side-part',
-    top: 'navy',
-    legs: 'stoneShade',
-    shoes: 'brown',
-    glasses: true,
-    catchphrases: ['£650K FOR A STUDIO?!', 'MY RENT WENT UP AGAIN', 'BUY OR RENT, THOUGH?', 'HAVE YOU SEEN RIGHTMOVE?'],
+    hairStyle: 'cap-long',
+    top: 'denim',
+    legs: 'navy',
+    shoes: 'white',
+    cap: { crown: 'salmon', peak: 'salmon' },
+    catchphrases: ['NO SNOW. NONE.', 'I SEE... DRIZZLE', 'BINOCULARS NEVER LIE', 'NOT A FLAKE THIS WINTER'],
   },
 ];

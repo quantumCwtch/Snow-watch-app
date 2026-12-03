@@ -1,6 +1,9 @@
 // Rendering for the snow bets: the full table (High scores page) and the
 // "Upcoming bet dates to watch" panel (title screen).
-import { BETS, BET_RULE, NO_SNOW_DEADLINE, OUTLOOK_TEXT, evaluateBets, upcomingBets, formatGuess, type BetStatus, type Forecast } from '../lib/bets';
+import {
+  BETS, BET_RULE, NO_SNOW_DEADLINE, OUTLOOK_TEXT, evaluateBets, upcomingBets, formatGuess, countdown,
+  type BetStatus, type Forecast, type Spotlight,
+} from '../lib/bets';
 import { winterStatus, longDate } from '../lib/winter';
 import type { LatestSnapshot, SummaryDay } from '../lib/types';
 import { avatarCanvas } from '../game/avatars';
@@ -38,6 +41,12 @@ function when(s: BetStatus): string {
   return `${formatGuess(s.bet.guess)}${rel}`;
 }
 
+function countdownSpan(guess: string): HTMLElement {
+  const span = document.createElement('span');
+  span.dataset.guess = guess;
+  return span;
+}
+
 function card(s: BetStatus, size: number): HTMLElement {
   return el(
     'li',
@@ -48,6 +57,7 @@ function card(s: BetStatus, size: number): HTMLElement {
       { className: 'bet-body' },
       el('div', { className: 'bet-head' }, el('strong', {}, s.bet.name), ' ', badge(s)),
       el('div', { className: 'bet-when' }, when(s)),
+      s.bet.guess && s.state === 'waiting' ? el('div', { className: 'bet-countdown' }, countdownSpan(s.bet.guess)) : '',
       el('div', { className: 'bet-quip' }, s.quip),
       el('div', { className: 'bet-facts small' }, s.facts),
     ),
@@ -66,13 +76,39 @@ function forecastNote(f: Forecast | null): HTMLElement {
   );
 }
 
+/** Live countdowns to each bet's exact time, updated every 30 seconds. */
+let ticking = 0;
+function tickCountdowns() {
+  const now = new Date();
+  document.querySelectorAll<HTMLElement>('[data-guess]').forEach((e) => {
+    const c = countdown(e.dataset.guess!, now);
+    const sameDay = e.dataset.guess!.slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+    e.textContent = c.past
+      ? sameDay ? 'The moment has passed, but the day is still on: come on, snow!' : 'Time passed.'
+      : `${sameDay ? 'TODAY! ' : ''}Countdown: ${c.text}`;
+  });
+  if (!ticking) ticking = window.setInterval(tickCountdowns, 30000);
+}
+
+function spotlightBanner(sp: Spotlight | null): HTMLElement | string {
+  if (!sp) return '';
+  if (sp.mode === 'bet-day') {
+    return el('p', { className: 'bet-banner' }, `TODAY IS ${sp.name.toUpperCase()}'S BET DAY! ${sp.caption.split(': ')[1] ?? ''} is the moment. Please snow, please snow, pleeeease.`);
+  }
+  if (sp.mode === 'window') {
+    return el('p', { className: 'bet-window' }, `If it snows right now, ${sp.name} wins. ${sp.name}'s winning window runs until ${sp.until ?? 'the next guess'}.`);
+  }
+  return el('p', { className: 'bet-banner' }, `${sp.name} wins the snow bet!`);
+}
+
 /** Title screen: the next three bet dates, plus Rachel's NO SNOW bet. */
-export function renderUpcoming(host: HTMLElement, data: BetsData, today: string) {
+export function renderUpcoming(host: HTMLElement, data: BetsData, today: string, spotlight: Spotlight | null = null) {
   const settled = data.statuses.some((s) => s.state === 'won');
   const list = el('ul', { className: 'bet-list' });
   if (settled) {
-    for (const s of data.statuses.filter((x) => x.state === 'won')) list.append(card(s, 64));
+    for (const s of data.statuses.filter((x) => x.state === 'won')) list.append(card(s, 96));
     host.replaceChildren(
+      spotlightBanner(spotlight),
       el('p', {}, data.firstSnowProvisional ? 'Provisional result (today\'s snow is not yet final):' : 'The bet is settled:'),
       list,
       el('p', { className: 'small' }, el('a', { href: 'scores.html#bets-h' }, 'See every bet')),
@@ -80,20 +116,23 @@ export function renderUpcoming(host: HTMLElement, data: BetsData, today: string)
     return;
   }
   const next = upcomingBets(data.statuses, today, 3);
-  for (const s of next) list.append(card(s, 64));
+  for (const s of next) list.append(card(s, 96));
   const rachel = data.statuses.find((s) => !s.bet.guess);
-  if (rachel) list.append(card(rachel, 64));
+  if (rachel) list.append(card(rachel, 96));
   host.replaceChildren(
+    spotlightBanner(spotlight),
     next.length ? list : el('p', {}, 'No bet dates left to come.'),
     forecastNote(data.forecast),
     el('p', { className: 'small' }, el('a', { href: 'scores.html#bets-h' }, 'See all seven bets and the rules')),
   );
+  tickCountdowns();
 }
 
 /** High scores page: every bet. */
 export function renderBetsTable(host: HTMLElement, data: BetsData) {
   const list = el('ul', { className: 'bet-list' });
   const order = [...data.statuses].sort((a, b) => (a.bet.guess ?? '9999').localeCompare(b.bet.guess ?? '9999'));
-  for (const s of order) list.append(card(s, 72));
+  for (const s of order) list.append(card(s, 112));
   host.replaceChildren(el('p', {}, `Rule: ${BET_RULE}`), list, forecastNote(data.forecast));
+  tickCountdowns();
 }

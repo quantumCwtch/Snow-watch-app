@@ -9,6 +9,7 @@ import { codeLabel } from '../lib/config';
 import type { LatestSnapshot, SceneCategory, SceneVariant, SummaryDay } from '../lib/types';
 import { winterStatus, winterText } from '../lib/winter';
 import { loadBets, renderUpcoming } from './betsView';
+import { BETS, evaluateBets, spotlightFor, guessInstant, type Spotlight } from '../lib/bets';
 import {
   loadLatest, loadSummary, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
   previewParam, previewSnapshot, PREVIEW_SCENES, BASE,
@@ -36,6 +37,12 @@ async function main() {
   let category: SceneCategory = 'unknown';
   let variant: SceneVariant = 'normal';
   const preview = previewId !== null;
+  // A spotlight preview uses real data but must still carry the PREVIEW watermark.
+  const watermark = preview || params.has('spotlight');
+  if (!preview && params.has('spotlight')) {
+    $('preview-banner').hidden = false;
+    $('preview-banner').textContent = 'PREVIEW of a bet spotlight. The weather data is real; the spotlight is simulated.';
+  }
 
   if (preview) {
     const p = previewSnapshot(previewId!, now);
@@ -93,7 +100,7 @@ async function main() {
 
   const showScene = () => {
     currentScreen = null;
-    stage.showScene(plan, night, hud, preview);
+    stage.showScene(plan, night, hud, watermark, null, preview ? undefined : 'BET SPOTLIGHT PREVIEW - REAL WEATHER');
   };
 
   const dismissKey = `snow-watch:dismissed:${intro.screen}:${intro.date}`;
@@ -174,8 +181,15 @@ async function fillWinter(latest: LatestSnapshot | null, preview: boolean, now: 
   }
   // The bets panel uses the same history.
   loadBets(days, latest, today)
-    .then((data) => renderUpcoming($('bets-upcoming'), data, today))
-    .catch(() => ($('bets-upcoming').textContent = 'The bets could not be loaded.'));
+    .then((data) => {
+      const sp = spotlightOverride() ?? (preview ? null : spotlightFor(data.statuses, now, today));
+      stage.setSpotlight(sp);
+      renderUpcoming($('bets-upcoming'), data, today, sp);
+    })
+    .catch((e) => {
+      console.error(e);
+      $('bets-upcoming').textContent = 'The bets could not be loaded.';
+    });
   let status = winterStatus(days, latest, today);
   if (preview && status.snowed && !status.localTime) status = { ...status, localTime: '09:00' };
   dd.className = `winter-line ${status.snowed ? 'winter-snow' : 'winter-none'}`;
@@ -233,3 +247,24 @@ function fillPanels(latest: LatestSnapshot | null, preview: boolean) {
 }
 
 void main();
+
+/** Preview switch: ?spotlight=<id>[&mode=bet-day|window|winner] (shown with the PREVIEW watermark). */
+function spotlightOverride(): Spotlight | null {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('spotlight');
+  const bet = BETS.find((b) => b.id === id);
+  if (!bet) return null;
+  const mode = q.get('mode') ?? (bet.guess ? 'bet-day' : 'winner');
+  if (mode === 'winner') {
+    const first = bet.guess ? { date: bet.guess.slice(0, 10), localTime: bet.guess.slice(11, 16) } : null;
+    const today = first ? first.date : '2027-05-01';
+    return spotlightFor(evaluateBets(BETS, first, null, today), new Date(), today);
+  }
+  if (!bet.guess) return null;
+  const at = guessInstant(bet.guess);
+  const date = bet.guess.slice(0, 10);
+  const dayBefore = new Date(at.getTime() - 86400000).toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  return mode === 'window'
+    ? spotlightFor(evaluateBets(BETS, null, null, dayBefore), at, dayBefore)
+    : spotlightFor(evaluateBets(BETS, null, null, date), at, date);
+}

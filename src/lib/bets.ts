@@ -270,3 +270,127 @@ export function formatGuess(guess: string | null): string {
 }
 
 export { addDays };
+
+// ---------------------------------------------------------------- winning windows & spotlight
+
+export interface WinningWindow {
+  bet: Bet;
+  /** Start of the window (null = from the start of the season). */
+  from: Date | null;
+  /** End of the window (exclusive). */
+  to: Date;
+}
+
+/**
+ * With "nearest guess wins", each dated bet wins if the first snow falls between the
+ * midpoints to its neighbours' guesses. The last window runs to the NO SNOW deadline.
+ */
+export function winningWindows(bets: Bet[], deadline: string = NO_SNOW_DEADLINE): WinningWindow[] {
+  const dated = bets.filter((b) => b.guess).sort((a, b) => a.guess!.localeCompare(b.guess!));
+  const t = dated.map((b) => guessInstant(b.guess!).getTime());
+  const end = ukMidnightUtc(addDays(deadline, 1));
+  return dated.map((bet, i) => ({
+    bet,
+    from: i === 0 ? null : new Date((t[i - 1] + t[i]) / 2),
+    to: i === dated.length - 1 ? end : new Date((t[i] + t[i + 1]) / 2),
+  }));
+}
+
+export type SpotlightMode = 'bet-day' | 'window' | 'winner';
+
+export interface Spotlight {
+  id: string;
+  name: string;
+  mode: SpotlightMode;
+  /** Short caption under the avatar. */
+  caption: string;
+  /** Lines the avatar says, in rotation. */
+  lines: string[];
+  /** For 'window': when the winning window ends, e.g. "19 Dec, 07:00". */
+  until?: string;
+}
+
+const BET_DAY_LINES: Record<string, string> = {
+  div: 'SNOW ON THE SQUASH, I BEG YOU',
+  haydn: "SNOW AND I'LL STOP TALKING HOUSE PRICES. MAYBE.",
+  santi: "I'LL EVEN SHARE MY ICE CREAM",
+  david: 'I SET A 3AM ALARM FOR THIS',
+  sophie: "I'M FILMING THE SKY. DON'T LET ME DOWN",
+  sam: "I'VE RUN ROUND IN SHORTS ALL WINTER FOR THIS",
+};
+const WINDOW_LINES: Record<string, string> = {
+  div: 'COME ON, SKY. FOR THE SQUASH.',
+  haydn: 'IF IT SNOWS NOW, I WIN. JUST SAYING.',
+  santi: 'ANY FLAKE RIGHT NOW IS MINE',
+  david: "A FLAKE NOW AND IT'S KUDOS TO ME",
+  sophie: "SNOW NOW AND I'M GOING LIVE",
+  sam: "SNOW NOW AND I'LL EVEN WEAR TROUSERS",
+};
+const WIN_LINES: Record<string, string> = {
+  div: 'THE SQUASH KNEW. THE SQUASH ALWAYS KNOWS.',
+  haydn: 'TOLD YOU. *POINTS*',
+  santi: 'ICE CREAMS ARE ON ME',
+  david: 'KUDOS ACCEPTED',
+  sophie: 'GOING LIVE: I WON!',
+  sam: 'VICTORY LAP. IN SHORTS.',
+  rachel: 'NOT ONE FLAKE. AS FORETOLD.',
+};
+
+const shortWhen = (d: Date) => {
+  const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).toUpperCase();
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London' });
+  return `${day} ${time}`;
+};
+
+/**
+ * Who appears large on the game screen:
+ *  - after the bet is settled: the winner, celebrating;
+ *  - on a bet's own UK date: that person, praying for snow;
+ *  - otherwise: whoever would win if the first snow fell right now.
+ */
+export function spotlightFor(statuses: BetStatus[], now: Date, today: string, bets: Bet[] = BETS): Spotlight | null {
+  const winner = statuses.find((s) => s.state === 'won');
+  if (winner) {
+    return {
+      id: winner.bet.id,
+      name: winner.bet.name,
+      mode: 'winner',
+      caption: 'SNOW BET WINNER!',
+      lines: ['I WON THE SNOW BET!', WIN_LINES[winner.bet.id] ?? 'CALLED IT!'],
+    };
+  }
+  if (statuses.some((s) => s.state === 'lost')) return null;
+  const onDay = bets.find((b) => b.guess && b.guess.slice(0, 10) === today);
+  if (onDay) {
+    const time = onDay.guess!.slice(11, 16);
+    return {
+      id: onDay.id,
+      name: onDay.name,
+      mode: 'bet-day',
+      caption: `${onDay.name.toUpperCase()}'S BET DAY: ${time}`,
+      lines: ['PLEASE SNOW, PLEASE SNOW, PLEEEEASE!', `IT'S MY DAY! ${time} IS THE MOMENT`, BET_DAY_LINES[onDay.id] ?? 'SNOW! NOW! PLEASE!'],
+    };
+  }
+  const w = winningWindows(bets).find((x) => (!x.from || now >= x.from) && now < x.to);
+  if (!w) return null;
+  return {
+    id: w.bet.id,
+    name: w.bet.name,
+    mode: 'window',
+    caption: 'IF IT SNOWS NOW...',
+    until: `${w.to.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' })}, ${w.to.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London' })}`,
+    lines: ['SNOW NOW AND I WIN!', `MY WINNING WINDOW RUNS TO ${shortWhen(w.to)}`, WINDOW_LINES[w.bet.id] ?? 'SNOW NOW, PLEASE!'],
+  };
+}
+
+/** "13d 21h 04m" style countdown to a bet's exact time. */
+export function countdown(guess: string, now: Date): { text: string; past: boolean } {
+  const ms = guessInstant(guess).getTime() - now.getTime();
+  const past = ms < 0;
+  const m = Math.floor(Math.abs(ms) / 60000);
+  const d = Math.floor(m / 1440);
+  const h = Math.floor((m % 1440) / 60);
+  const mm = m % 60;
+  const text = `${d ? `${d}d ` : ''}${d || h ? `${h}h ` : ''}${String(mm).padStart(2, '0')}m`;
+  return { text, past };
+}

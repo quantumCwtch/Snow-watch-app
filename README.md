@@ -17,7 +17,22 @@ The joke only works if the weather is true, so accuracy comes first. The app use
 | `tests/` | Vitest unit tests, with real fixtures in `tests/fixtures/` |
 | `.github/workflows/` | `observe.yml` (hourly pipeline), `pages.yml` (deploy), `ci.yml` (tests) |
 
-The seven characters are named Haydn, Sophie, Santi, Rachel, David, Sam and Div. The names rotate one place around the cast each day, so everyone takes a turn at each running gag. A given date always gets the same names.
+The seven characters are the seven friends behind the snow bets: Div, Haydn, Santi, David, Sophie, Sam and Rachel. Each is drawn to match their photo, and their 32×32 avatars are in `src/game/avatars.ts`. No photos are stored. Each has a running gag:
+
+- Sophie films everything in red cat-eye sunglasses.
+- Santi has an ice cream in all weathers.
+- Haydn talks house prices in a shirt and tie.
+- Sam runs in shorts.
+- Div carries a tote of home-grown squash.
+- David pushes a fixed-gear bike.
+- Rachel scans the sky with binoculars.
+
+**Bet spotlight on the game screen:**
+
+- On a bet's own date, that person's avatar appears large, praying "PLEASE SNOW, PLEASE SNOW, PLEEEEASE!".
+- Otherwise, whoever is in their *winning window* (the closest guess if the first snow fell right now) appears smaller, saying "SNOW NOW AND I WIN!".
+- After the first snow, the winner celebrates.
+- You can preview this with `?spotlight=<id>` (`div`, `haydn`, `santi`, `david`, `sophie`, `sam`), adding `&mode=window` or `&mode=winner` if you want those modes. Previews are watermarked.
 
 ## Setup
 

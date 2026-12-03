@@ -25,7 +25,9 @@ export type PropId =
   | 'ice-cream'
   | 'bag-escaping'
   | 'fan'
-  | 'bin-bag';
+  | 'bin-bag'
+  | 'binoculars'
+  | 'point';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -106,8 +108,8 @@ export function drawPropFront(ctx: Ctx, id: PropId, c: PropContext) {
       break;
     case 'tote':
       px(ctx, x - dir * 4 - 2, y - 11, 4, 5, P.sand);
-      px(ctx, x - dir * 4 - 1, y - 14, 1, 3, P.wood);
-      px(ctx, x - dir * 4, y - 15, 1, 4, P.gold);
+      px(ctx, x - dir * 4 - 2, y - 13, 3, 2, P.orange);
+      px(ctx, x - dir * 4 - 1, y - 14, 1, 1, P.green);
       break;
     case 'watch':
       px(ctx, hand.x, hand.y - 1, 1, 1, P.lime);
@@ -193,6 +195,14 @@ export function drawPropFront(ctx: Ctx, id: PropId, c: PropContext) {
     }
     case 'fan':
       px(ctx, hand.x - 1, hand.y - 4, 3, 3, frame % 2 ? P.pink : P.cyan);
+      break;
+    case 'binoculars':
+      px(ctx, raisedHand.x - 3, raisedHand.y - 1, 2, 2, P.black);
+      px(ctx, raisedHand.x, raisedHand.y - 1, 2, 2, P.black);
+      px(ctx, raisedHand.x - 1, raisedHand.y, 1, 1, P.dark);
+      break;
+    case 'point':
+      px(ctx, hand.x + dir, hand.y, 2, 1, P.skin1);
       break;
     case 'bin-bag':
       px(ctx, raisedHand.x - 3, raisedHand.y - 9, 7, 2, P.black);

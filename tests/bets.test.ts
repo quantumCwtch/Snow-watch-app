@@ -74,3 +74,32 @@ describe('ensemble forecast aggregation', () => {
     expect(days.map((d) => [d.date, d.snowRuns, d.runs])).toEqual([['2026-12-17', 1, 2], ['2026-12-18', 0, 2]]);
   });
 });
+
+import { winningWindows, spotlightFor, countdown } from '../src/lib/bets';
+
+describe('winning windows and spotlight', () => {
+  it('splits the winter at the midpoints between guesses', () => {
+    const w = winningWindows(BETS);
+    expect(w.map((x) => x.bet.name)).toEqual(['Div', 'Haydn', 'Santi', 'David', 'Sophie', 'Sam']);
+    expect(w[0].from).toBeNull();
+    expect(w[0].to.toISOString()).toBe('2026-12-19T07:00:00.000Z'); // between 17 Dec 06:00 and 21 Dec 08:00
+    expect(w[1].to.toISOString()).toBe('2026-12-25T19:30:00.000Z');
+    expect(w[5].to.toISOString()).toBe('2027-04-30T23:00:00.000Z'); // UK midnight ending 30 April (BST)
+  });
+
+  it('shows the window holder, then the bet-day prayer, then the winner', () => {
+    const waiting = evaluateBets(BETS, null, null, '2026-12-03');
+    expect(spotlightFor(waiting, new Date('2026-12-03T10:00Z'), '2026-12-03')).toMatchObject({ id: 'div', mode: 'window' });
+    expect(spotlightFor(waiting, new Date('2026-12-20T10:00Z'), '2026-12-20')).toMatchObject({ id: 'haydn', mode: 'window' });
+    const day = spotlightFor(evaluateBets(BETS, null, null, '2026-12-21'), new Date('2026-12-21T05:00Z'), '2026-12-21')!;
+    expect(day).toMatchObject({ id: 'haydn', mode: 'bet-day', caption: "HAYDN'S BET DAY: 08:00" });
+    expect(day.lines[0]).toBe('PLEASE SNOW, PLEASE SNOW, PLEEEEASE!');
+    const won = evaluateBets(BETS, { date: '2027-01-12', localTime: '09:00' }, null, '2027-01-12');
+    expect(spotlightFor(won, new Date('2027-01-12T10:00Z'), '2027-01-12')).toMatchObject({ id: 'david', mode: 'winner' });
+  });
+
+  it('counts down to the exact bet time', () => {
+    expect(countdown('2026-12-17T06:00', new Date('2026-12-03T08:56:00Z'))).toEqual({ text: '13d 21h 04m', past: false });
+    expect(countdown('2026-12-17T06:00', new Date('2026-12-17T07:30:00Z')).past).toBe(true);
+  });
+});

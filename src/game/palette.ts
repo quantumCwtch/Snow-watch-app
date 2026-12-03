@@ -33,6 +33,20 @@ export const P = {
   purple: '#8b4bb0',
   pink: '#f08ab8',
   bronze: '#5a5a48',
+  // Extra shades for the real-life cast
+  ginger: '#c98a52',
+  auburn: '#a0562a',
+  blonde: '#d8b878',
+  darkBrown: '#3a2a20',
+  lightBrown: '#8a6240',
+  magenta: '#c8285a',
+  shirtBlue: '#8fb4e8',
+  charcoal: '#4a4d55',
+  salmon: '#d9908a',
+  cream: '#ece3c8',
+  jersey: '#1f6fd1',
+  denim: '#a9c4dc',
+  jumper: '#b8b8bc',
 } as const;
 
 export type ColourName = keyof typeof P;
