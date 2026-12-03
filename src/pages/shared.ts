@@ -4,7 +4,7 @@ import { categoryLabel } from '../lib/classifier';
 import { config } from '../lib/config';
 import { ukTimeOf, ukDateOf, addDays } from '../lib/ukTime';
 import { soundEnabled, setSoundEnabled } from '../game/audio';
-import { startMusic, stopMusic } from '../game/music';
+import { startMusic, stopMusic, isMusicPlaying } from '../game/music';
 
 export const BASE = import.meta.env.BASE_URL;
 
@@ -67,25 +67,36 @@ export function setupSoundToggle(btn: HTMLButtonElement) {
   const paint = () => {
     const on = soundEnabled();
     btn.setAttribute('aria-pressed', String(on));
-    btn.textContent = on ? 'SOUND: ON' : 'SOUND: OFF';
+    // Sound is on, but the browser is still waiting for a first interaction.
+    btn.textContent = on ? (isMusicPlaying() ? 'SOUND: ON' : 'SOUND: ON - TAP TO PLAY') : 'SOUND: OFF';
+  };
+  const removeKick = () => {
+    window.removeEventListener('pointerdown', kick);
+    window.removeEventListener('keydown', kick);
+  };
+  // Sound is ON by default, but browsers only allow audio after an interaction, so
+  // the music starts on the first click, tap or key press anywhere on the page.
+  const kick = (e: Event) => {
+    if (e.target === btn) return; // the button handles itself
+    removeKick();
+    if (soundEnabled()) startMusic();
+    paint();
   };
   btn.addEventListener('click', () => {
-    const on = !soundEnabled();
-    setSoundEnabled(on);
-    if (on) startMusic();
-    else stopMusic();
+    removeKick();
+    if (soundEnabled() && !isMusicPlaying()) {
+      // First press while waiting to play: start, rather than switch off.
+      startMusic();
+    } else {
+      const on = !soundEnabled();
+      setSoundEnabled(on);
+      if (on) startMusic();
+      else stopMusic();
+    }
     paint();
   });
   paint();
-  // Sound was left ON last visit: browsers only allow audio after an interaction,
-  // so start the music on the first click, tap or key press anywhere on the page.
   if (soundEnabled()) {
-    const kick = (e: Event) => {
-      if (e.target === btn) return; // the toggle handles itself
-      if (soundEnabled()) startMusic();
-      window.removeEventListener('pointerdown', kick);
-      window.removeEventListener('keydown', kick);
-    };
     window.addEventListener('pointerdown', kick);
     window.addEventListener('keydown', kick);
   }

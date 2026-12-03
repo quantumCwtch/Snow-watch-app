@@ -1,5 +1,6 @@
 import type { SummaryDay } from '../lib/types';
 import { loadSummary, verdictLabel, fmtTemp, el } from './shared';
+import { renderHistory } from './history';
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -41,6 +42,7 @@ async function main() {
         : '0 days',
     );
     add('Current run without snow', `${s.currentRunWithoutSnow} days`);
+    renderHistory($('history'), s.days, 14);
     $('snow-list').replaceChildren(table(s.days.filter((d) => d.verdict === 'SNOW'), 'No snow days recorded yet. The high score table awaits.'));
     $('sleet-list').replaceChildren(table(s.days.filter((d) => d.verdict === 'SLEET'), 'No sleet near-misses yet.'));
     $('possible-list').replaceChildren(

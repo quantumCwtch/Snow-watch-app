@@ -197,3 +197,19 @@ code { color: var(--accent); overflow-wrap: anywhere; }
   .preview-banner { padding: 4px 8px; margin: 4px 0; }
   .screen-wrap { max-width: calc((100svh - 24px) * 1.6); }
 }
+
+/* History log chart */
+.history-chart { position: relative; }
+.history-chart svg text { font-family: var(--font); }
+.history-chart rect[tabindex]:focus { outline: none; }
+.history-chart rect[tabindex]:focus-visible { outline: 2px solid var(--accent); }
+.history-tip {
+  min-height: 5.2em;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: #0b0b14;
+  color: var(--text);
+  border: 2px solid var(--edge);
+  font-size: 0.85rem;
+}
+details summary { cursor: pointer; color: var(--link); margin: 8px 0; }

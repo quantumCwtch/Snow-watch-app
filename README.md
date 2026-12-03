@@ -112,6 +112,11 @@ The scene uses the **most significant** weather observed that day, not the avera
     - `UP` (unidentified precipitation) is treated as unknown.
   - Nearby reports are stored in every day file (`raw.nearby` as runs, `raw.metar` as raw text) for traceability.
 
+- **Back-fill archives** (used only for hours the live sources no longer hold, and listed in each day file's `sources`):
+  - St James's Park's own SYNOP reports (WMO 03770) from the [Ogimet](https://www.ogimet.com/) archive of WMO messages. These give temperature and hourly rainfall, but no weather code. Checked against the Met Office AWS data for 27 November 2026: temperatures agree within 0.18 °C, and rainfall is identical (0.6 mm).
+  - London City, Heathrow and Northolt METARs from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) archive.
+  - These are used automatically around midnight for incomplete days up to 14 days old, and on any manual back-fill. They filled 12–24 November 2026, after an outage caused by the station check.
+- **History chart:** the High scores page shows the last 14 days (temperature range, rainfall and verdicts), with a table view.
 - **Historical context (not implemented yet):** MIDAS Open via CEDA (Open Government Licence) is quality-controlled but published with a delay. It would suit a future "past snow days" feature.
 
 ## Preview mode
@@ -126,7 +131,7 @@ Add `?preview=<name>` to the title screen to see any scene or special screen wit
 - The canvas has a text alternative, and PRESS START is a real, keyboard-focusable button.
 - `prefers-reduced-motion` shows static frames, with no flashing, shaking or animation.
 - Colour cycling on the SNOW DAY screen changes at most twice a second, and lightning flashes at most once every 6 seconds. Both are well under the three-flashes-per-second limit.
-- Sound is off by default, with a visible toggle. Turning it on plays an original lo-fi chiptune loop ("Pigeons at Dusk", synthesised in `src/game/music.ts`, no audio files) plus the SNOW DAY fanfare. The setting is remembered, and the music resumes on the first click or key press of a later visit, because browsers block autoplay.
+- Sound is **on by default**, with a visible toggle. It plays an original lo-fi chiptune loop ("Pigeons at Dusk", synthesised in `src/game/music.ts`, no audio files) plus the SNOW DAY fanfare. Browsers block audio until the visitor interacts, so the button reads "SOUND: ON - TAP TO PLAY" and the music starts on the first click, tap or key press. Switching it off is remembered for that visitor.
 - Lighthouse accessibility score: 100 on all four pages, checked locally on 2026-11-11.
 
 ## Licences and attribution

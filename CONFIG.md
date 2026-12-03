@@ -91,5 +91,6 @@ If St James's Park has no observation at all for an hour, nearby sensors can res
 | `crossCheck.temperatureToleranceC` | 1.5 | DataHub and AWS hourly temperatures differing by more than this are flagged in the day file. |
 | `pipeline.awsRetentionDays` | 7 | The AWS bucket held about 8 days of St James's Park files when checked on 2026-11-11. |
 | `pipeline.maxBackfillDays` | 7 | How far back a run will finalise missed days automatically. |
+| `pipeline.archiveBackfillDays` | 14 | Around UK midnight (UTC hours 23 and 00), and on manual back-fills, incomplete days up to this age are re-finalised. Any hours the live sources no longer hold are filled from the SYNOP and METAR archives. |
 | `pipeline.retryAttempts` / `retryBaseDelayMs` | 4 / 2000 | Exponential backoff: 2 s, 4 s, 8 s. |
 | `pipeline.requestTimeoutMs` | 20000 | Per-request timeout. |

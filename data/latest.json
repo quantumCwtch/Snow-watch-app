@@ -1,32 +1,34 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-03T07:50:42.525Z",
- "status": "OK",
- "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
+ "generatedAt": "2026-12-03T08:11:47.490Z",
+ "status": "PARTIAL",
+ "statusMessage": "St James's Park observations from AWS only (no DataHub weather codes); snow is confirmed using nearby present-weather sensors. (DATAHUB_API_KEY is not set.) Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
-  "datahubGeohash": "gcpvj0",
-  "datahubArea": "Greater London",
+  "datahubGeohash": null,
+  "datahubArea": null,
   "awsName": "London St Jamess Park Automatic Weather Station",
   "verified": {
-   "datahub": true,
+   "datahub": false,
    "aws": true
   }
  },
  "latestObservation": {
-  "time": "2026-12-03T07:00:00Z",
+  "time": "2026-12-03T06:00:00Z",
   "weatherCode": null,
-  "temperatureC": 9.51,
+  "temperatureC": 9.4,
+  "minTemperatureC": 9.4,
+  "maxTemperatureC": 9.53,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 97,
+  "humidityPct": 96.2,
   "mslpHpa": null,
-  "precipMm": null,
+  "precipMm": 1,
   "sources": [
-   "datahub"
+   "aws"
   ]
  },
  "today": {
@@ -39,13 +41,13 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 8,
+   "nearbyCoverageHours": 7,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 8 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 7 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
@@ -56,14 +58,13 @@
   },
   "minTemperatureC": 9.1,
   "maxTemperatureC": 9.5,
-  "totalPrecipMm": 3.2,
+  "totalPrecipMm": 4.2,
   "completeness": {
-   "hoursExpected": 8,
-   "hoursReceived": 8,
+   "hoursExpected": 9,
+   "hoursReceived": 7,
    "hoursWithCode": 0
   },
   "sources": [
-   "datahub",
    "aws"
   ]
  },

@@ -24,8 +24,11 @@ import type { AwsMinute, DatahubObservation } from './parsers';
 import { toRawMinutes } from './parsers';
 
 /** Merge DataHub hourly obs (primary) with AWS hourly aggregates (secondary). */
-export function mergeHourly(datahub: HourlyObs[], aws: HourlyObs[]): HourlyObs[] {
+export function mergeHourly(datahub: HourlyObs[], aws: HourlyObs[], archive: HourlyObs[] = []): HourlyObs[] {
   const map = new Map<string, HourlyObs>();
+  // Archive (back-fill) hours are used only where neither live source has the hour.
+  const live = new Set([...datahub, ...aws].map((h) => h.time));
+  for (const a of archive) if (!live.has(a.time)) map.set(a.time, { ...a });
   for (const a of aws) map.set(a.time, { ...a });
   for (const d of datahub) {
     const a = map.get(d.time);
@@ -90,6 +93,8 @@ export interface DayInputs {
   awsHourly: HourlyObs[];
   awsMinutes: AwsMinute[];
   awsObjectKeys: string[];
+  /** St James's Park hours from the SYNOP archive, used only where live sources have no hour. */
+  archiveHourly?: HourlyObs[];
   /** Present-weather reports from nearby confirmation stations. */
   nearby?: NearbyReport[];
   /** Raw METAR records (London City) for traceability. */
@@ -111,7 +116,7 @@ function sceneForVerdict(scene: Classification, verdict: string, confirmedBy: st
 }
 
 export function summariseDay(inp: DayInputs) {
-  const merged = mergeHourly(inp.datahubHourly, inp.awsHourly);
+  const merged = mergeHourly(inp.datahubHourly, inp.awsHourly, inp.archiveHourly ?? []);
   const inDay = hoursForDay(inp.date, merged, inp.upTo);
   // Include the boundary (next local midnight) obs for the snow rule only.
   const boundary = inp.upTo ? [] : merged.filter((h) => h.time === boundaryHour(inp.date));
@@ -133,12 +138,22 @@ export function summariseDay(inp: DayInputs) {
     ...dayMinutes.map((m) => m.temperatureC),
   ].filter((t): t is number => t !== null);
   const precipMinutes = dayMinutes.filter((m) => m.precipMm !== null);
-  const totalPrecip = precipMinutes.length
-    ? Math.round(precipMinutes.reduce((s, m) => s + (m.precipMm ?? 0), 0) * 10) / 10
-    : null;
+  // Prefer the one-minute totals when they cover (almost) the whole period; otherwise
+  // sum the hourly totals (which include archive hours where the minutes are gone).
+  const expectedMinutes = inDay.length ? completenessOf(inp.date, inDay, inp.upTo).hoursExpected * 60 : 0;
+  const hourlyPrecip = inDay.filter((h) => h.precipMm !== null);
+  const totalPrecip =
+    precipMinutes.length && precipMinutes.length >= expectedMinutes * 0.9
+      ? Math.round(precipMinutes.reduce((s, m) => s + (m.precipMm ?? 0), 0) * 10) / 10
+      : hourlyPrecip.length
+        ? Math.round(hourlyPrecip.reduce((s, h) => s + (h.precipMm ?? 0), 0) * 10) / 10
+        : precipMinutes.length
+          ? Math.round(precipMinutes.reduce((s, m) => s + (m.precipMm ?? 0), 0) * 10) / 10
+          : null;
   const sources: SourceId[] = [];
   if (inDay.some((h) => h.sources.includes('datahub'))) sources.push('datahub');
   if (inDay.some((h) => h.sources.includes('aws'))) sources.push('aws');
+  if (inDay.some((h) => h.sources.includes('synop-archive'))) sources.push('synop-archive');
   const r1 = (n: number) => Math.round(n * 10) / 10;
   return {
     merged: inDay,
@@ -209,6 +224,8 @@ export function summaryDayOf(r: DayRecord): SummaryDay {
     variant: r.scene.variant,
     minTemperatureC: r.minTemperatureC,
     maxTemperatureC: r.maxTemperatureC,
+    totalPrecipMm: r.totalPrecipMm,
+    sources: r.sources,
     completeness: r.completeness.hoursExpected ? Math.round((r.completeness.hoursReceived / r.completeness.hoursExpected) * 100) / 100 : 0,
   };
 }

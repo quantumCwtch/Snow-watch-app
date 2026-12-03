@@ -21,6 +21,7 @@ import type { DayRecord, HourlyObs, StationIdentity, SummaryDay } from '../src/l
 import { fetchDatahub, fetchAws, StationMismatchError, type DatahubResult, type AwsResult } from './sources';
 import { aggregateAwsHourly } from './parsers';
 import { fetchNearby, type NearbyFetchResult } from './nearby';
+import { fetchSynopArchive, fetchMetarArchive } from './archive';
 import {
   buildDayRecord,
   buildSummary,
@@ -134,6 +135,17 @@ async function main() {
       }
     }
   }
+  // Around midnight (and on manual back-fills), retry recent days that are incomplete,
+  // using the archive sources for hours the live sources no longer hold.
+  const archiveRun = Boolean(args.backfillFrom) || [23, 0].includes(now.getUTCHours());
+  if (archiveRun) {
+    const horizon = addDays(today, -config.pipeline.archiveBackfillDays);
+    for (const [date, rec] of existing) {
+      if (date >= horizon && date < today && rec.completeness.hoursReceived < rec.completeness.hoursExpected && !toFinalise.includes(date)) {
+        toFinalise.push(date);
+      }
+    }
+  }
   toFinalise.sort();
   log('Days to finalise:', toFinalise.length ? toFinalise.join(', ') : 'none');
 
@@ -172,6 +184,39 @@ async function main() {
     log('All sources failed or returned nothing.');
   }
 
+  // ---- 2b. Archive back-fill for days the live sources no longer fully cover
+  let archiveHourly: HourlyObs[] = [];
+  const liveHours = new Set(mergeHourly(dhHourly, awsHourly).map((h) => h.time));
+  const gappy = toFinalise.filter((d) => {
+    const { start, end } = ukDayBoundsUtc(d);
+    let n = 0;
+    for (let t = start.getTime(); t < end.getTime(); t += 3600000) if (liveHours.has(new Date(t).toISOString().replace('.000Z', 'Z'))) n++;
+    return n < Math.round((end.getTime() - start.getTime()) / 3600000);
+  });
+  if (gappy.length) {
+    const from = ukDayBoundsUtc(gappy[0]).start;
+    const to = ukDayBoundsUtc(gappy[gappy.length - 1]).end;
+    try {
+      const syn = await fetchSynopArchive(from, to);
+      archiveHourly = syn.hourly;
+      log(`Archive: ${archiveHourly.length} St James's Park hours from SYNOP reports (${gappy.join(', ')}).`);
+    } catch (e) {
+      log('Archive SYNOP error:', (e as Error).message);
+    }
+    try {
+      const met = await fetchMetarArchive(from, to);
+      const seen = new Set(nearby.reports.map((r) => `${r.stationId}|${r.time}`));
+      const extra = met.reports.filter((r) => !seen.has(`${r.stationId}|${r.time}`));
+      nearby.reports.push(...extra);
+      nearby.reports.sort((a, b) => a.time.localeCompare(b.time));
+      const seenRaw = new Set(nearby.rawMetars.map((m) => m.time));
+      nearby.rawMetars.push(...met.raw.filter((m) => !seenRaw.has(m.time)).map((m) => ({ stationId: 'london-city', ...m })));
+      log(`Archive: ${extra.length} extra nearby present-weather reports.`);
+    } catch (e) {
+      log('Archive METAR error:', (e as Error).message);
+    }
+  }
+
   // ---- 3. Finalise days
   const finalised: DayRecord[] = [];
   for (const date of toFinalise) {
@@ -182,6 +227,7 @@ async function main() {
       awsHourly,
       awsMinutes,
       awsObjectKeys: (aws?.objectKeys ?? []).filter((k) => keyOverlapsDay(k, date)),
+      archiveHourly,
       nearby: nearby.reports,
       rawMetars: nearby.rawMetars,
       station,
@@ -191,8 +237,13 @@ async function main() {
       log(`${date}: no observations left in any source (older than the AWS retention window).`);
     }
     const prev = existing.get(date);
-    // Never downgrade: keep an existing record if the new one has fewer hours.
-    if (prev && prev.completeness.hoursReceived > rec.completeness.hoursReceived && prev.sources.length >= rec.sources.length) {
+    // Never downgrade: keep an existing record if the new one has fewer hours, or would
+    // lose DataHub data (e.g. a local re-run without the API key).
+    if (
+      prev &&
+      (prev.completeness.hoursReceived > rec.completeness.hoursReceived ||
+        (prev.sources.includes('datahub') && !rec.sources.includes('datahub')))
+    ) {
       log(`${date}: keeping existing record (more complete).`);
       continue;
     }

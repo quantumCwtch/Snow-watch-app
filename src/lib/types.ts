@@ -30,7 +30,8 @@ export interface HourlyObs {
   sources: SourceId[];
 }
 
-export type SourceId = 'datahub' | 'aws';
+/** 'synop-archive' = St James's Park SYNOP reports from the Ogimet archive (back-fill only). */
+export type SourceId = 'datahub' | 'aws' | 'synop-archive';
 
 export type Verdict = 'SNOW' | 'SLEET' | 'UNCONFIRMED' | 'NO_SNOW' | 'NO_DATA';
 
@@ -206,6 +207,9 @@ export interface SummaryDay {
   variant: SceneVariant;
   minTemperatureC: number | null;
   maxTemperatureC: number | null;
+  /** Total precipitation for the day in mm (St James's Park). */
+  totalPrecipMm?: number | null;
+  sources?: SourceId[];
   completeness: number;
 }
 

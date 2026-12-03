@@ -188,6 +188,7 @@
     "maxBackfillDays": 7,
     "retryAttempts": 4,
     "retryBaseDelayMs": 2000,
-    "requestTimeoutMs": 20000
+    "requestTimeoutMs": 20000,
+    "archiveBackfillDays": 14
   }
 }

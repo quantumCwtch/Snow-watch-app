@@ -1,5 +1,6 @@
 // Original chiptune fanfare, synthesised with the Web Audio API (no audio files).
-// Sound is OFF by default; the visible toggle stores the choice in localStorage.
+// Sound is ON by default (browsers still need a first click or tap before any audio
+// plays); the visible toggle stores the visitor's choice in localStorage.
 
 const KEY = 'snow-watch:sound';
 let ctx: AudioContext | null = null;
@@ -17,11 +18,12 @@ export function onDuck(fn: DuckListener) {
   duckListeners.push(fn);
 }
 
+/** Sound is ON by default; it is off only if this visitor has switched it off. */
 export function soundEnabled(): boolean {
   try {
-    return localStorage.getItem(KEY) === 'on';
+    return localStorage.getItem(KEY) !== 'off';
   } catch {
-    return false;
+    return true;
   }
 }
 

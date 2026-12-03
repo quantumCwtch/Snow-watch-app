@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-03T07:50:42.525Z",
+ "generatedAt": "2026-12-03T08:11:47.490Z",
  "launchDate": "2026-11-04",
  "counts": {
   "SNOW": 0,
   "SLEET": 0,
-  "UNCONFIRMED": 2,
-  "NO_SNOW": 16,
-  "NO_DATA": 11
+  "UNCONFIRMED": 0,
+  "NO_SNOW": 29,
+  "NO_DATA": 0
  },
  "snowDays": [],
  "sleetDays": [],
  "longestRunWithoutSnow": {
-  "days": 8,
+  "days": 29,
   "from": "2026-11-04",
-  "to": "2026-11-11"
+  "to": "2026-12-02"
  },
- "currentRunWithoutSnow": 8,
+ "currentRunWithoutSnow": 29,
  "days": [
   {
    "date": "2026-11-04",
@@ -29,6 +29,10 @@
    "variant": "normal",
    "minTemperatureC": 8.8,
    "maxTemperatureC": 10.7,
+   "totalPrecipMm": 0.2,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -42,6 +46,10 @@
    "variant": "normal",
    "minTemperatureC": 9,
    "maxTemperatureC": 10.7,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -55,6 +63,10 @@
    "variant": "normal",
    "minTemperatureC": 6.1,
    "maxTemperatureC": 11.7,
+   "totalPrecipMm": 0.6,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -68,6 +80,10 @@
    "variant": "normal",
    "minTemperatureC": 4.6,
    "maxTemperatureC": 11.2,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -81,6 +97,10 @@
    "variant": "normal",
    "minTemperatureC": 4.3,
    "maxTemperatureC": 10.6,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -94,6 +114,10 @@
    "variant": "normal",
    "minTemperatureC": 4.1,
    "maxTemperatureC": 10.6,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -107,6 +131,10 @@
    "variant": "normal",
    "minTemperatureC": 5.8,
    "maxTemperatureC": 10.9,
+   "totalPrecipMm": 3,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -120,154 +148,202 @@
    "variant": "normal",
    "minTemperatureC": 7.7,
    "maxTemperatureC": 10.5,
+   "totalPrecipMm": 5.2,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
    "date": "2026-11-12",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 4.9,
+   "maxTemperatureC": 8.2,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-13",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 0.7,
+   "maxTemperatureC": 8.4,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-14",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": -1,
+   "maxTemperatureC": 9.7,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-15",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
-   "category": "unknown",
+   "category": "heavy-rain",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 2.4,
+   "maxTemperatureC": 11.1,
+   "totalPrecipMm": 8.4,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-16",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
-   "category": "unknown",
+   "category": "light-rain",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 3.9,
+   "maxTemperatureC": 7.9,
+   "totalPrecipMm": 0.8,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-17",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
-   "category": "unknown",
+   "category": "heavy-rain",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 5,
+   "maxTemperatureC": 13.7,
+   "totalPrecipMm": 14.6,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-18",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
-   "category": "unknown",
+   "category": "light-rain",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 9.1,
+   "maxTemperatureC": 13.5,
+   "totalPrecipMm": 6.4,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-19",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
-   "category": "unknown",
+   "category": "light-rain",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 5.3,
+   "maxTemperatureC": 10.4,
+   "totalPrecipMm": 3.2,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-20",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 5.3,
+   "maxTemperatureC": 10.3,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-21",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 2.3,
+   "maxTemperatureC": 9.7,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-22",
-   "verdict": "NO_DATA",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": null,
-   "maxTemperatureC": null,
-   "completeness": 0
+   "minTemperatureC": 5.2,
+   "maxTemperatureC": 9.4,
+   "totalPrecipMm": 0,
+   "sources": [
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-23",
-   "verdict": "UNCONFIRMED",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
@@ -275,21 +351,31 @@
    "category": "unknown",
    "variant": "normal",
    "minTemperatureC": 2.2,
-   "maxTemperatureC": 2.6,
-   "completeness": 0.04
+   "maxTemperatureC": 7.9,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws",
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-24",
-   "verdict": "UNCONFIRMED",
+   "verdict": "NO_SNOW",
    "possibleSnow": false,
    "hailSeen": false,
    "confirmedBy": null,
    "nearbySnow": false,
    "category": "unknown",
    "variant": "normal",
-   "minTemperatureC": 4.7,
+   "minTemperatureC": 2.3,
    "maxTemperatureC": 7.2,
-   "completeness": 0.13
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws",
+    "synop-archive"
+   ],
+   "completeness": 1
   },
   {
    "date": "2026-11-25",
@@ -302,6 +388,10 @@
    "variant": "normal",
    "minTemperatureC": 3.8,
    "maxTemperatureC": 7.2,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -315,6 +405,10 @@
    "variant": "normal",
    "minTemperatureC": 2.6,
    "maxTemperatureC": 6.5,
+   "totalPrecipMm": 0,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -328,6 +422,10 @@
    "variant": "normal",
    "minTemperatureC": 2.1,
    "maxTemperatureC": 5.2,
+   "totalPrecipMm": 0.6,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -341,6 +439,10 @@
    "variant": "normal",
    "minTemperatureC": 5.2,
    "maxTemperatureC": 11.1,
+   "totalPrecipMm": 10.6,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -354,6 +456,10 @@
    "variant": "normal",
    "minTemperatureC": 6.7,
    "maxTemperatureC": 11.1,
+   "totalPrecipMm": 5.4,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -367,6 +473,10 @@
    "variant": "normal",
    "minTemperatureC": 6.2,
    "maxTemperatureC": 13.5,
+   "totalPrecipMm": 4,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -380,6 +490,10 @@
    "variant": "normal",
    "minTemperatureC": 10.5,
    "maxTemperatureC": 13.3,
+   "totalPrecipMm": 4.4,
+   "sources": [
+    "aws"
+   ],
    "completeness": 1
   },
   {
@@ -393,6 +507,11 @@
    "variant": "normal",
    "minTemperatureC": 8.7,
    "maxTemperatureC": 13.8,
+   "totalPrecipMm": 14.6,
+   "sources": [
+    "datahub",
+    "aws"
+   ],
    "completeness": 1
   }
  ]
