@@ -9,8 +9,10 @@ Every threshold and code mapping lives in [`config/snow-watch.json`](config/snow
 | `site.latitude`, `site.longitude` | 51.508, -0.1281 | Trafalgar Square. Also used for the local sunset calculation. |
 | `station.wmoId` | 03770 | London, St James's Park, the closest official Met Office station (about 600 m away). |
 | `station.datahub.nearestQueryLatitude` / `Longitude` | 51.51, -0.13 | The DataHub `/nearest` endpoint accepts at most 2 decimal places (Land Observations OpenAPI spec, `tests/fixtures/datahub/land_obs_openapi_spec.json`). |
-| `station.datahub.expectedAreaPattern` | `st\.?\s*james` (case-insensitive) | The `area` returned by `/nearest` must match this pattern, or the run stops and nothing is published. |
-| `station.datahub.confirmedGeohash` | `null` (to be confirmed) | Set by `npm run confirm-station` once a DataHub key is available. Once set, the nearest-station geohash must equal it on every run. |
+| `station.latitude`, `station.longitude` | 51.5049, -0.1311 | The official St James's Park observing point, from the Met Office observations page for the station (geohash `gcpvj00tc`, 5 m above sea level). |
+| `station.datahub.confirmedGeohash` | `gcpvj0` | Confirmed on 2026-12-03 from live DataHub runs. On every run, the nearest-station geohash must equal this value **and** the centre of its geohash cell must be within `maxStationDistanceMetres` of the official location, or the run stops and nothing is published. |
+| `station.datahub.maxStationDistanceMetres` | 1000 | Distance allowed between the geohash cell centre and the official location. The `gcpvj0` centre is about 400 m away; a 6-character geohash cell is about 1.2 km by 0.6 km. |
+| `station.datahub.expectedAreaPattern` | `st\.?\s*james` (case-insensitive) | Only used before a geohash is confirmed. DataHub's `area` names are broad: it returns St James's Park as **"Greater London"**, so the name alone cannot identify the station. |
 | `station.aws.expectedName` | `London St Jamess Park Automatic Weather Station` | The exact `name` column in the real AWS files (checked 2026-11-11). |
 | `station.aws.expectedLatitude` / `Longitude` / `maxCoordinateDifferenceDegrees` | 51.5, -0.13, 0.02 | The coordinates in the real AWS files. Rows from any other location are rejected. |
 

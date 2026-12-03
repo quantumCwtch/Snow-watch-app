@@ -9,7 +9,7 @@ const sd = (date: string, verdict: Verdict): SummaryDay => ({
 });
 
 describe('summary', () => {
-  it('counts verdicts and longest run without snow (gaps break runs)', () => {
+  it('counts verdicts and longest run without snow (gaps, unconfirmed and no-data days break runs)', () => {
     const s = buildSummary(
       [
         sd('2026-01-01', 'NO_SNOW'), sd('2026-01-02', 'SLEET'), sd('2026-01-03', 'SNOW'),
@@ -21,7 +21,7 @@ describe('summary', () => {
     expect(s.counts.SNOW).toBe(1);
     expect(s.snowDays).toEqual(['2026-01-03']);
     expect(s.sleetDays).toEqual(['2026-01-02']);
-    expect(s.longestRunWithoutSnow).toEqual({ days: 3, from: '2026-01-04', to: '2026-01-06' });
+    expect(s.longestRunWithoutSnow).toEqual({ days: 2, from: '2026-01-01', to: '2026-01-02' });
     expect(s.currentRunWithoutSnow).toBe(1);
     expect(s.launchDate).toBe('2026-01-01');
   });

@@ -10,6 +10,8 @@ import {
   parseAwsPrefix,
   mergeMinutes,
   datahubAreaMatches,
+  datahubStationCheck,
+  decodeGeohash,
   ParseError,
 } from '../pipeline/parsers';
 import { applySnowRule } from '../src/lib/snowRule';
@@ -58,6 +60,28 @@ describe('DataHub parser (official Met Office sample responses)', () => {
   it('rejects malformed bodies', () => {
     expect(() => parseDatahubObservations({ error: 'x' })).toThrow(ParseError);
     expect(() => parseDatahubObservations([{ temperature: 3 }])).toThrow(ParseError);
+  });
+});
+
+describe('DataHub station identity check', () => {
+  it('accepts the real St James\'s Park response: area "Greater London", geohash gcpvj0', () => {
+    // Seen in live DataHub responses from GitHub Actions, Nov-Dec 2026.
+    const r = datahubStationCheck({ area: 'Greater London', geohash: 'gcpvj0' });
+    expect(r.ok).toBe(true);
+    expect(r.distanceMetres!).toBeLessThan(600);
+  });
+
+  it('the Met Office St James\'s Park page geohash sits inside the gcpvj0 cell', () => {
+    const c = decodeGeohash('gcpvj00tc')!;
+    expect(c.lat).toBeCloseTo(51.5049, 3);
+    expect(c.lon).toBeCloseTo(-0.1311, 3);
+  });
+
+  it('refuses other stations, even with a matching-looking area name', () => {
+    expect(datahubStationCheck({ area: 'Greater London', geohash: 'gcpsv9' }).ok).toBe(false); // ~Heathrow
+    expect(datahubStationCheck({ area: "St James's Park", geohash: 'gcj8ds' }).ok).toBe(false); // Devon
+    expect(datahubStationCheck({ area: 'Greater London', geohash: 'gcpvj1' }).ok).toBe(false); // not the confirmed cell
+    expect(datahubStationCheck({ area: 'x', geohash: 'not valid!' }).ok).toBe(false);
   });
 });
 

@@ -39,7 +39,9 @@ npm ci
 DATAHUB_API_KEY=your-key npm run confirm-station
 ```
 
-This lists the five stations nearest Trafalgar Square. If the nearest is St James's Park, it stores that station's geohash in `config/snow-watch.json`. If not, it stops without writing anything: report the result rather than switching stations. Commit the config change.
+This lists the five stations nearest Trafalgar Square. If the nearest is within 1 km of the official St James's Park location, it stores that station's geohash in `config/snow-watch.json`. If not, it stops without writing anything: report the result rather than switching stations. Commit the config change.
+
+This has already been done: DataHub returns St James's Park as area "Greater London" with geohash `gcpvj0`, which is now stored in the config. Every run checks the geohash and its location, and refuses any other station.
 
 Optionally, save real DataHub responses as test fixtures:
 

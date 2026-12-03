@@ -10,12 +10,17 @@
     "name": "London, St James's Park",
     "wmoId": "03770",
     "distanceFromSiteMetres": 600,
+    "latitude": 51.5049,
+    "longitude": -0.1311,
+    "$locationSource": "Met Office observations page for London, St James's Park (geohash gcpvj00tc): 51.505, -0.131, 5 m above sea level",
     "datahub": {
       "baseUrl": "https://data.hub.api.metoffice.gov.uk/observation-land/1",
       "nearestQueryLatitude": 51.51,
       "nearestQueryLongitude": -0.13,
       "expectedAreaPattern": "st\\.?\\s*james",
-      "confirmedGeohash": null
+      "confirmedGeohash": "gcpvj0",
+      "$confirmedGeohashNote": "Confirmed 2026-12-03 from live DataHub runs: /nearest returns area 'Greater London', geohash gcpvj0; that cell contains the Met Office St James's Park observing point. Area names in DataHub are broad, so the check relies on geohash plus location.",
+      "maxStationDistanceMetres": 1000
     },
     "aws": {
       "bucket": "met-office-land-observations-data",

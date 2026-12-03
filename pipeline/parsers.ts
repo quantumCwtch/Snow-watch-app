@@ -89,6 +89,70 @@ export function datahubAreaMatches(area: string): boolean {
   return new RegExp(config.station.datahub.expectedAreaPattern, 'i').test(area);
 }
 
+const GEOHASH_ALPHABET = '0123456789bcdefghjkmnpqrstuvwxyz';
+
+/** Centre of a geohash cell, or null if the geohash is invalid. */
+export function decodeGeohash(g: string): { lat: number; lon: number } | null {
+  if (!/^[0-9a-z]{1,12}$/.test(g)) return null;
+  const lat = [-90, 90];
+  const lon = [-180, 180];
+  let even = true;
+  for (const ch of g) {
+    const v = GEOHASH_ALPHABET.indexOf(ch);
+    if (v < 0) return null;
+    for (const mask of [16, 8, 4, 2, 1]) {
+      const r = even ? lon : lat;
+      const mid = (r[0] + r[1]) / 2;
+      if (v & mask) r[0] = mid;
+      else r[1] = mid;
+      even = !even;
+    }
+  }
+  return { lat: (lat[0] + lat[1]) / 2, lon: (lon[0] + lon[1]) / 2 };
+}
+
+export function distanceMetres(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const R = 6371000;
+  const toRad = (x: number) => (x * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Station identity check for DataHub. DataHub's `area` names are broad (St James's Park
+ * is returned as "Greater London"), so the check is:
+ *   - the geohash cell's centre lies within maxStationDistanceMetres of the official
+ *     St James's Park location, AND
+ *   - the geohash equals the confirmed geohash (or, before one is confirmed, the area
+ *     name matches expectedAreaPattern).
+ * Anything else is refused.
+ */
+export function datahubStationCheck(
+  n: Pick<DatahubNearest, 'geohash' | 'area'>,
+  opts: { requireConfirmed?: boolean } = {},
+): { ok: boolean; distanceMetres: number | null; reason: string } {
+  const st = config.station;
+  const d = st.datahub;
+  const centre = decodeGeohash(n.geohash);
+  if (!centre) return { ok: false, distanceMetres: null, reason: `invalid geohash "${n.geohash}"` };
+  const dist = Math.round(distanceMetres(centre, { lat: st.latitude, lon: st.longitude }));
+  if (dist > d.maxStationDistanceMetres) {
+    return { ok: false, distanceMetres: dist, reason: `"${n.area}" (${n.geohash}) is ${dist} m from St James's Park` };
+  }
+  const requireConfirmed = opts.requireConfirmed ?? true;
+  if (requireConfirmed && d.confirmedGeohash) {
+    return d.confirmedGeohash === n.geohash
+      ? { ok: true, distanceMetres: dist, reason: `geohash ${n.geohash} confirmed, ${dist} m from St James's Park` }
+      : { ok: false, distanceMetres: dist, reason: `geohash ${n.geohash} is not the confirmed ${d.confirmedGeohash}` };
+  }
+  if (!requireConfirmed || datahubAreaMatches(n.area)) {
+    return { ok: true, distanceMetres: dist, reason: `"${n.area}" (${n.geohash}) is ${dist} m from St James's Park` };
+  }
+  return { ok: false, distanceMetres: dist, reason: `area "${n.area}" not recognised and no geohash confirmed` };
+}
+
 // ---------------------------------------------------------------- AWS
 
 /** Columns we keep from the AWS CSV. Names verified against real files. */

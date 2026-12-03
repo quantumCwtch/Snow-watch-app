@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-02T21:35:27.547Z",
- "status": "STATION_MISMATCH",
- "statusMessage": "DataHub nearest station to Trafalgar Square is \"Greater London\" (gcpvj0), not St James's Park. Refusing to use it.",
+ "generatedAt": "2026-12-03T07:50:05.094Z",
+ "status": "PARTIAL",
+ "statusMessage": "St James's Park observations from AWS only (no DataHub weather codes); snow is confirmed using nearby present-weather sensors. (DATAHUB_API_KEY is not set.) Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
@@ -15,32 +15,30 @@
   }
  },
  "latestObservation": {
-  "time": "2026-11-12T05:00:00Z",
+  "time": "2026-12-03T05:00:00Z",
   "weatherCode": null,
-  "temperatureC": 5.72,
-  "minTemperatureC": 5.13,
-  "maxTemperatureC": 5.73,
+  "temperatureC": 9.35,
+  "minTemperatureC": 9.34,
+  "maxTemperatureC": 9.51,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 88.8,
+  "humidityPct": 95.3,
   "mslpHpa": null,
-  "precipMm": 0,
+  "precipMm": 0.4,
   "sources": [
    "aws"
   ]
  },
  "today": {
-  "date": "2026-11-12",
+  "date": "2026-12-03",
   "verdict": "NO_SNOW",
   "rule": {
    "hailSeen": false,
    "sleetSeen": false,
    "possibleSnowHours": [],
-   "relevantMissingCodeHours": [
-    "2026-11-12T05:00:00Z"
-   ],
+   "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
    "nearbyCoverageHours": 6,
@@ -53,14 +51,14 @@
    ]
   },
   "scene": {
-   "category": "unknown",
+   "category": "light-rain",
    "variant": "normal",
-   "label": "Sky not reported",
-   "basis": "No weather code reported, and no measurable rain."
+   "label": "Light rain or drizzle",
+   "basis": "Up to 1.2 mm fell in one hour."
   },
-  "minTemperatureC": 5.1,
-  "maxTemperatureC": 7.7,
-  "totalPrecipMm": 0,
+  "minTemperatureC": 9.1,
+  "maxTemperatureC": 9.5,
+  "totalPrecipMm": 3.2,
   "completeness": {
    "hoursExpected": 8,
    "hoursReceived": 6,
@@ -71,19 +69,19 @@
   ]
  },
  "yesterday": {
-  "date": "2026-11-11",
+  "date": "2026-12-02",
   "verdict": "NO_SNOW",
   "possibleSnow": false,
   "hailSeen": false,
   "confirmedBy": null,
   "nearbySnow": false,
   "scene": {
-   "category": "light-rain",
+   "category": "heavy-rain",
    "variant": "normal",
-   "label": "Light rain or drizzle",
-   "basis": "Up to 1.0 mm fell in one hour."
+   "label": "Heavy rain",
+   "basis": "Up to 5.0 mm fell in one hour."
   },
-  "dayFile": "data/days/2026-11-11.json"
+  "dayFile": "data/days/2026-12-02.json"
  },
  "snowDaysRecorded": 0
 }

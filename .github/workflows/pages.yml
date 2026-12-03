@@ -1,10 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Runs on pushes to main, on demand, and is called by the observe workflow after it
-# commits new data (pushes made with GITHUB_TOKEN do not trigger other workflows).
+# Runs on pushes to the repository's default branch, on demand, and is called by the
+# observe workflow after it commits new data (pushes made with GITHUB_TOKEN do not
+# trigger other workflows).
 on:
   push:
-    branches: [main]
   workflow_dispatch:
   workflow_call:
 
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

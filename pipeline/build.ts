@@ -214,8 +214,9 @@ export function summaryDayOf(r: DayRecord): SummaryDay {
 }
 
 /**
- * Runs without snow count consecutive calendar days that have a finalised record
- * whose verdict is not SNOW. A date with no record breaks the run.
+ * Runs without snow count consecutive calendar days that are confirmed snow-free
+ * (NO_SNOW or SLEET). A SNOW day ends the run; an UNCONFIRMED or NO_DATA day, or a
+ * date with no record, breaks it too, because snow cannot be ruled out on those days.
  */
 export function buildSummary(days: SummaryDay[], generatedAt: string): Summary {
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
@@ -227,7 +228,7 @@ export function buildSummary(days: SummaryDay[], generatedAt: string): Summary {
   let prev: string | null = null;
   for (const d of sorted) {
     const contiguous = prev !== null && daysBetween(prev, d.date) === 1;
-    if (d.verdict === 'SNOW') {
+    if (d.verdict !== 'NO_SNOW' && d.verdict !== 'SLEET') {
       run = 0;
       runStart = null;
     } else {

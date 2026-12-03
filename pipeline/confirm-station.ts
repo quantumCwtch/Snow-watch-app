@@ -3,7 +3,7 @@
 // Usage: DATAHUB_API_KEY=... npm run confirm-station
 import { readFile, writeFile } from 'node:fs/promises';
 import { fetchDatahubNearest } from './sources';
-import { datahubAreaMatches } from './parsers';
+import { datahubStationCheck } from './parsers';
 
 const key = process.env.DATAHUB_API_KEY?.trim();
 if (!key) {
@@ -16,13 +16,15 @@ console.log('Nearest DataHub stations to Trafalgar Square (51.51, -0.13):');
 stations.forEach((s, i) => console.log(`  ${i + 1}. ${s.area} [${s.geohash}] ${s.region ?? ''} ${s.country ?? ''}`));
 
 const first = stations[0];
-if (!first || !datahubAreaMatches(first.area)) {
+const check = first ? datahubStationCheck(first, { requireConfirmed: false }) : null;
+if (!first || !check?.ok) {
   console.error(
-    `\nSTOP: the nearest station is "${first?.area ?? 'none'}", not St James's Park. ` +
+    `\nSTOP: the nearest station is not St James's Park (${check?.reason ?? 'none returned'}). ` +
       'Nothing was written. Do not substitute another station; report this instead.',
   );
   process.exit(2);
 }
+console.log(`Location check: ${check.reason}.`);
 
 const path = 'config/snow-watch.json';
 const cfg = JSON.parse(await readFile(path, 'utf8'));

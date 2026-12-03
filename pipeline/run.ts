@@ -175,9 +175,6 @@ async function main() {
   // ---- 3. Finalise days
   const finalised: DayRecord[] = [];
   for (const date of toFinalise) {
-    if (daysBetween(date, today) > config.pipeline.awsRetentionDays + 1 && !dhHourly.length) {
-      log(`${date}: outside the AWS retention window; recording as NO_DATA.`);
-    }
     const rec = buildDayRecord({
       date,
       datahubHourly: dhHourly,
@@ -190,6 +187,9 @@ async function main() {
       station,
       retrievedAt,
     });
+    if (rec.verdict === 'NO_DATA' && daysBetween(date, today) > config.pipeline.awsRetentionDays) {
+      log(`${date}: no observations left in any source (older than the AWS retention window).`);
+    }
     const prev = existing.get(date);
     // Never downgrade: keep an existing record if the new one has fewer hours.
     if (prev && prev.completeness.hoursReceived > rec.completeness.hoursReceived && prev.sources.length >= rec.sources.length) {

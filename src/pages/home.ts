@@ -1,6 +1,6 @@
 import { Stage } from '../game/stage';
 import { planScene, describePlan } from '../game/scene';
-import { decideIntro, type Intro } from '../game/flow';
+import { decideIntro, dataAgeHours, STALE_AFTER_HOURS, type Intro } from '../game/flow';
 import { playFanfare, playNearMiss, soundEnabled } from '../game/audio';
 import { isNight } from '../lib/sun';
 import { config } from '../lib/config';
@@ -199,7 +199,10 @@ function fillPanels(latest: LatestSnapshot | null, preview: boolean) {
     : '--';
   $('h-station').textContent = `${latest.station.name} (WMO ${latest.station.wmoId}), about 600 m from Trafalgar Square`;
   $('h-time').textContent = fmtObsTime(o?.time);
-  $('h-status').textContent = `${latest.status.replace('_', ' ')}: ${latest.statusMessage}`;
+  const age = dataAgeHours(latest);
+  const ageText = !Number.isFinite(age) ? 'unknown' : age < 1 ? `${Math.max(1, Math.round(age * 60))} minute${Math.max(1, Math.round(age * 60)) === 1 ? '' : 's'} ago` : `${Math.round(age)} hour${Math.round(age) === 1 ? '' : 's'} ago`;
+  const stale = age > STALE_AFTER_HOURS ? ' SIGNAL LOST: this data is out of date, so treat it with caution.' : '';
+  $('h-status').textContent = `${latest.status.replace('_', ' ')}: ${latest.statusMessage} Last updated ${ageText}.${stale}`;
 }
 
 void main();

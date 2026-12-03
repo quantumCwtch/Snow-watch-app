@@ -5,7 +5,7 @@ import { fetchWithRetry } from './http';
 import {
   parseDatahubNearest,
   parseDatahubObservations,
-  datahubAreaMatches,
+  datahubStationCheck,
   parseAwsCsv,
   parseAwsPrefix,
   mergeMinutes,
@@ -37,20 +37,16 @@ export async function fetchDatahubNearest(apiKey: string, max = 1): Promise<Data
 
 /**
  * Looks up the nearest station to Trafalgar Square and refuses to continue unless it is
- * St James's Park (area name check) and, once confirmed, the stored geohash matches.
+ * St James's Park: confirmed geohash, within 1 km of the official station location.
  */
 export async function fetchDatahub(apiKey: string): Promise<DatahubResult> {
   const d = config.station.datahub;
   const [nearest] = await fetchDatahubNearest(apiKey, 1);
   if (!nearest) throw new StationMismatchError('DataHub nearest-station lookup returned no station.');
-  if (!datahubAreaMatches(nearest.area)) {
+  const check = datahubStationCheck(nearest);
+  if (!check.ok) {
     throw new StationMismatchError(
-      `DataHub nearest station to Trafalgar Square is "${nearest.area}" (${nearest.geohash}), not St James's Park. Refusing to use it.`,
-    );
-  }
-  if (d.confirmedGeohash && d.confirmedGeohash !== nearest.geohash) {
-    throw new StationMismatchError(
-      `DataHub nearest geohash ${nearest.geohash} does not match the confirmed St James's Park geohash ${d.confirmedGeohash}.`,
+      `DataHub nearest station to Trafalgar Square failed the St James's Park identity check: ${check.reason}. Refusing to use it.`,
     );
   }
   const res = await fetchWithRetry(`${d.baseUrl}/${encodeURIComponent(nearest.geohash)}`, {

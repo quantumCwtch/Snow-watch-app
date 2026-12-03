@@ -39,8 +39,20 @@ export interface Intro {
 const CONFIRMED_NEARBY = 'CONFIRMED BY NEARBY SNOW SENSOR';
 const SEEN_NEARBY = 'SNOW SEEN NEARBY';
 
-export function decideIntro(latest: LatestSnapshot): Intro {
+/** Data older than this is shown as SIGNAL LOST (the page will not pretend it is current). */
+export const STALE_AFTER_HOURS = 6;
+
+export function dataAgeHours(latest: LatestSnapshot, now: Date = new Date()): number {
+  const t = Date.parse(latest.generatedAt);
+  return Number.isNaN(t) ? Infinity : (now.getTime() - t) / 3600000;
+}
+
+export function decideIntro(latest: LatestSnapshot, now: Date = new Date()): Intro {
   if (latest.status === 'STATION_MISMATCH') return { screen: 'station-mismatch', date: '', blocking: true, snowScene: false };
+  if (dataAgeHours(latest, now) > STALE_AFTER_HOURS) {
+    // Stale feed: say so, but let visitors press start to see the last known scene.
+    return { screen: 'signal-lost', date: latest.today?.date ?? '', blocking: !latest.today, snowScene: false };
+  }
   if (latest.status === 'SIGNAL_LOST' || !latest.today) {
     return { screen: 'signal-lost', date: latest.today?.date ?? '', blocking: !latest.today, snowScene: false };
   }

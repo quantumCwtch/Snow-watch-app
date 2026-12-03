@@ -15,19 +15,25 @@ describe('intro screen selection', () => {
   });
 
   it('SNOW DAY alert leads to the snow scene and says where snow was confirmed', () => {
-    expect(decideIntro(snap('snow'))).toMatchObject({ screen: 'snow-day', snowScene: true, blocking: false, note: 'CONFIRMED BY NEARBY SNOW SENSOR' });
+    expect(decideIntro(snap('snow'), now)).toMatchObject({ screen: 'snow-day', snowScene: true, blocking: false, note: 'CONFIRMED BY NEARBY SNOW SENSOR' });
   });
 
   it('unconfirmed with snow seen nearby gets a note', () => {
-    expect(decideIntro(snap('unconfirmed'))).toMatchObject({ screen: 'unconfirmed', note: 'SNOW SEEN NEARBY' });
+    expect(decideIntro(snap('unconfirmed'), now)).toMatchObject({ screen: 'unconfirmed', note: 'SNOW SEEN NEARBY' });
   });
 
   it('station mismatch blocks everything', () => {
-    expect(decideIntro(snap('station-mismatch'))).toMatchObject({ screen: 'station-mismatch', blocking: true });
+    expect(decideIntro(snap('station-mismatch'), now)).toMatchObject({ screen: 'station-mismatch', blocking: true });
+  });
+
+  it('signal lost when the snapshot itself is more than 6 hours old', () => {
+    const s = { ...snap('overcast'), generatedAt: '2026-01-15T04:00:00Z' };
+    expect(decideIntro(s, now)).toMatchObject({ screen: 'signal-lost', blocking: false });
+    expect(decideIntro({ ...s, generatedAt: '2026-01-15T09:00:00Z' }, now).screen).toBeNull();
   });
 
   it('signal lost when data is stale', () => {
-    expect(decideIntro(snap('signal-lost')).screen).toBe('signal-lost');
+    expect(decideIntro(snap('signal-lost'), now).screen).toBe('signal-lost');
   });
 
   it('every preview id builds sample data', () => {
