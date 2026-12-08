@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-08T15:50:57.442Z",
+ "generatedAt": "2026-12-08T16:31:57.370Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
