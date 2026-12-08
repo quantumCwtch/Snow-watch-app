@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-07T15:00:33.793Z",
+ "generatedAt": "2026-12-08T03:44:24.991Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2026-12-07T14:00:00Z",
+  "time": "2026-12-08T03:00:00Z",
   "weatherCode": null,
-  "temperatureC": 9.39,
+  "temperatureC": 6.78,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 73,
+  "humidityPct": 77,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -30,7 +30,7 @@
   ]
  },
  "today": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "verdict": "NO_SNOW",
   "rule": {
    "hailSeen": false,
@@ -39,13 +39,13 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 15,
+   "nearbyCoverageHours": 4,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 15 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 4 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
@@ -54,12 +54,12 @@
    "label": "Sky not reported",
    "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 7.2,
-  "maxTemperatureC": 9.7,
+  "minTemperatureC": 6.6,
+  "maxTemperatureC": 6.9,
   "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 16,
-   "hoursReceived": 15,
+   "hoursExpected": 4,
+   "hoursReceived": 4,
    "hoursWithCode": 0
   },
   "sources": [
@@ -68,7 +68,7 @@
   ]
  },
  "yesterday": {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "verdict": "NO_SNOW",
   "possibleSnow": false,
   "hailSeen": false,
@@ -80,7 +80,7 @@
    "label": "Sky not reported",
    "basis": "No weather code reported, and no measurable rain."
   },
-  "dayFile": "data/days/2026-12-06.json"
+  "dayFile": "data/days/2026-12-07.json"
  },
  "snowDaysRecorded": 0
 }
