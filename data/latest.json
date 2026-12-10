@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-10T06:44:45.156Z",
+ "generatedAt": "2026-12-10T11:18:21.656Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2026-12-10T06:00:00Z",
+  "time": "2026-12-10T11:00:00Z",
   "weatherCode": null,
-  "temperatureC": 11.43,
+  "temperatureC": 12.47,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 94,
+  "humidityPct": 83,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -39,27 +39,27 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 7,
+   "nearbyCoverageHours": 11,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 7 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 11 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
    "category": "light-rain",
    "variant": "normal",
    "label": "Light rain or drizzle",
-   "basis": "Up to 0.2 mm fell in one hour."
+   "basis": "Up to 1.2 mm fell in one hour."
   },
   "minTemperatureC": 10.7,
-  "maxTemperatureC": 11.6,
-  "totalPrecipMm": 0.2,
+  "maxTemperatureC": 12.5,
+  "totalPrecipMm": 1.8,
   "completeness": {
-   "hoursExpected": 7,
-   "hoursReceived": 7,
+   "hoursExpected": 12,
+   "hoursReceived": 12,
    "hoursWithCode": 0
   },
   "sources": [
