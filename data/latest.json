@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-12T07:36:06.618Z",
+ "generatedAt": "2026-12-12T08:03:03.954Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -55,10 +55,10 @@
    "basis": "No weather code reported, and no measurable rain."
   },
   "minTemperatureC": -0.9,
-  "maxTemperatureC": 1.2,
+  "maxTemperatureC": 1.4,
   "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 8,
+   "hoursExpected": 9,
    "hoursReceived": 8,
    "hoursWithCode": 0
   },
