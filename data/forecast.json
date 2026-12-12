@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-12T22:39:39.500Z",
+ "generatedAt": "2026-12-12T23:57:35.142Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
@@ -53,7 +53,7 @@
   {
    "date": "2026-12-18",
    "runs": 69,
-   "snowRuns": 0,
+   "snowRuns": 1,
    "tMin": 6.2,
    "tMax": 10.2
   },
@@ -67,14 +67,14 @@
   {
    "date": "2026-12-20",
    "runs": 69,
-   "snowRuns": 0,
+   "snowRuns": 4,
    "tMin": 3.5,
    "tMax": 6.9
   },
   {
    "date": "2026-12-21",
    "runs": 69,
-   "snowRuns": 1,
+   "snowRuns": 4,
    "tMin": 2.8,
    "tMax": 7.3
   },
@@ -88,7 +88,7 @@
   {
    "date": "2026-12-23",
    "runs": 51,
-   "snowRuns": 2,
+   "snowRuns": 0,
    "tMin": 4.6,
    "tMax": 9.4
   },
@@ -102,14 +102,14 @@
   {
    "date": "2026-12-25",
    "runs": 51,
-   "snowRuns": 2,
+   "snowRuns": 1,
    "tMin": 5.2,
    "tMax": 9.3
   },
   {
    "date": "2026-12-26",
    "runs": 51,
-   "snowRuns": 2,
+   "snowRuns": 0,
    "tMin": 5.2,
    "tMax": 9.1
   }
