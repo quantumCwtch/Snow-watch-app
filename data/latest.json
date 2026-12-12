@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-11T15:08:55.744Z",
+ "generatedAt": "2026-12-12T06:04:50.770Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2026-12-11T15:00:00Z",
+  "time": "2026-12-12T05:00:00Z",
   "weatherCode": null,
-  "temperatureC": 6.43,
+  "temperatureC": -0.64,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 64,
+  "humidityPct": 99,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -30,7 +30,7 @@
   ]
  },
  "today": {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "verdict": "NO_SNOW",
   "rule": {
    "hailSeen": false,
@@ -39,27 +39,27 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 15,
+   "nearbyCoverageHours": 6,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 15 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 6 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
-   "category": "light-rain",
+   "category": "unknown",
    "variant": "normal",
-   "label": "Light rain or drizzle",
-   "basis": "Up to 0.6 mm fell in one hour."
+   "label": "Sky not reported",
+   "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 5.7,
-  "maxTemperatureC": 10.3,
-  "totalPrecipMm": 0.6,
+  "minTemperatureC": -0.8,
+  "maxTemperatureC": 1.1,
+  "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 16,
-   "hoursReceived": 16,
+   "hoursExpected": 7,
+   "hoursReceived": 6,
    "hoursWithCode": 0
   },
   "sources": [
@@ -68,7 +68,7 @@
   ]
  },
  "yesterday": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "verdict": "NO_SNOW",
   "possibleSnow": false,
   "hailSeen": false,
@@ -78,9 +78,9 @@
    "category": "light-rain",
    "variant": "normal",
    "label": "Light rain or drizzle",
-   "basis": "Up to 1.2 mm fell in one hour."
+   "basis": "Up to 0.6 mm fell in one hour."
   },
-  "dayFile": "data/days/2026-12-10.json"
+  "dayFile": "data/days/2026-12-11.json"
  },
  "snowDaysRecorded": 0
 }
