@@ -235,3 +235,14 @@ details summary { cursor: pointer; color: var(--link); margin: 8px 0; }
 .bet-countdown { color: var(--accent); font-weight: 700; }
 .bet-banner { background: #8a1c2c; color: #fff; border: 3px dashed var(--accent); padding: 6px 10px; font-weight: 700; }
 .bet-window { color: var(--link); font-weight: 700; }
+
+/* Odds over time */
+.odds-legend { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.odds-legend li { display: flex; align-items: center; gap: 6px; }
+.odds-legend .avatar { image-rendering: pixelated; border: 1px solid #000; }
+.odds-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.odds-chart { position: relative; }
+.odds-chart svg text { font-family: var(--font); }
+.odds-chart svg:focus { outline: none; }
+.odds-chart svg:focus-visible { outline: 2px solid var(--accent); }
+.odds-tip { position: absolute; top: 4px; padding: 6px 10px; background: #0b0b14; border: 2px solid var(--edge); box-shadow: 3px 3px 0 #000; font-size: 0.85rem; pointer-events: none; min-width: 9rem; }

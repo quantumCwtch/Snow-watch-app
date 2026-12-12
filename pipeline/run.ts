@@ -23,6 +23,9 @@ import { aggregateAwsHourly } from './parsers';
 import { fetchNearby, type NearbyFetchResult } from './nearby';
 import { fetchSynopArchive, fetchMetarArchive } from './archive';
 import { writeForecast } from './forecast';
+import { computeOdds, appendOdds, type OddsHistory } from '../src/lib/odds';
+import { winterStatus } from '../src/lib/winter';
+import type { Forecast } from '../src/lib/bets';
 import {
   buildDayRecord,
   buildSummary,
@@ -306,6 +309,18 @@ async function main() {
     log(`Forecast: ${await writeForecast(dataDir, now)}.`);
   } catch (e) {
     log('Forecast error:', (e as Error).message);
+  }
+
+  // Bet odds over time: who would win, given the forecast and 30 winters of history.
+  try {
+    const forecast = await readJson<Forecast>(join(dataDir, 'forecast.json'));
+    const w = winterStatus(summary.days, latest, today);
+    const odds = computeOdds({ now, forecast, firstSnow: w.snowed && !w.provisional && w.date ? { date: w.date, localTime: w.localTime } : null });
+    const hist = await readJson<OddsHistory>(join(dataDir, 'odds-history.json'));
+    await writeJson(join(dataDir, 'odds-history.json'), appendOdds(hist, now, odds), true);
+    log('Odds:', Object.entries(odds).map(([k, v]) => `${k} ${(v * 100).toFixed(1)}%`).join(', '));
+  } catch (e) {
+    log('Odds error:', (e as Error).message);
   }
 
   if (!dhHourly.length && !awsMinutes.length) process.exit(3);

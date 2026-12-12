@@ -9,9 +9,11 @@ import { codeLabel } from '../lib/config';
 import type { LatestSnapshot, SceneCategory, SceneVariant, SummaryDay } from '../lib/types';
 import { winterStatus, winterText } from '../lib/winter';
 import { loadBets, renderUpcoming } from './betsView';
+import { renderOddsChart } from './oddsChart';
+import type { OddsHistory } from '../lib/odds';
 import { BETS, evaluateBets, spotlightFor, guessInstant, type Spotlight } from '../lib/bets';
 import {
-  loadLatest, loadSummary, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
+  loadLatest, loadSummary, loadJson, prefersReducedMotion, setupSoundToggle, fmtTemp, fmtWind, fmtObsTime, verdictLabel,
   previewParam, previewSnapshot, PREVIEW_SCENES, BASE,
 } from './shared';
 
@@ -66,6 +68,9 @@ async function main() {
 
   fillPanels(latest, preview);
   void fillWinter(latest, preview, now);
+  loadJson<OddsHistory>('data/odds-history.json')
+    .then((h) => renderOddsChart($('odds'), h))
+    .catch(() => ($('odds').textContent = 'The odds could not be loaded.'));
 
   const intro: Intro = latest
     ? decideIntro(latest)

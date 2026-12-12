@@ -139,6 +139,11 @@ The scene uses the **most significant** weather observed that day, not the avera
   - The probability is the share of forecast runs showing at least 0.1 cm of snow that day: 40% or more is LIKELY, 10–39% UNLIKELY, under 10% NOT LOOKING GOOD.
   - Beyond the 15-day forecast range the outlook is UNLIKELY, because snow in central London is rare.
   - Forecasts never affect a snow verdict.
+- **Odds over time:** the title screen charts each person's probability of winning the bet, recorded on every pipeline run in `data/odds-history.json`. The calculation is in `src/lib/odds.ts`.
+  - With nearest guess wins, a person wins if the first snow falls in their window, halfway between their guess and their neighbours' guesses. Rachel wins if there's no snow by 30 April. So each probability is P(first snow in the window | no snow so far).
+  - The hourly chance of first snow comes from the ensemble forecast for the next ~15 days. Each day's probability is (runs showing snow + 0.5) / (runs + 1), so a day with no snowy runs is never treated as impossible.
+  - Beyond that, it comes from the first-snow date in each of the last 30 winters, smoothed with a 7-day kernel; 3 of those winters had none. These dates are in `config/snow-climatology.json`, built by `pipeline/climatology.ts` from the Iowa Environmental Mesonet METAR archive. A winter's first snow is the first hour when Heathrow, London City or Northolt reported sustained falling snow (two reports within an hour) at 1 °C or below, approximating the app's St James's Park rule.
+  - `pipeline/backfill-odds.ts` rebuilt the history from 3 December 2026 using each committed forecast.
 - **History chart:** the High scores page shows the last 14 days (temperature range, rainfall and verdicts), with a table view.
 - **Historical context (not implemented yet):** MIDAS Open via CEDA (Open Government Licence) is quality-controlled but published with a delay. It would suit a future "past snow days" feature.
 
