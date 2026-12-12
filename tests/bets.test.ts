@@ -28,7 +28,7 @@ describe('snow bets', () => {
     expect(div.facts).toContain('2 of 51');
     const david = s.find((x) => x.bet.id === 'david')!;
     expect(david.outlook).toBe('unlikely');
-    expect(david.facts).toContain('Beyond the forecast');
+    expect(david.facts).toContain('beyond the forecast');
   });
 
   it('Rachel is happy when no run shows snow, nervous when many do', () => {
@@ -101,5 +101,20 @@ describe('winning windows and spotlight', () => {
   it('counts down to the exact bet time', () => {
     expect(countdown('2026-12-17T06:00', new Date('2026-12-03T08:56:00Z'))).toEqual({ text: '13d 21h 04m', past: false });
     expect(countdown('2026-12-17T06:00', new Date('2026-12-17T07:30:00Z')).past).toBe(true);
+  });
+});
+
+import { applyWinOdds } from '../src/lib/bets';
+
+describe('badges follow the chance of winning', () => {
+  it('favourite, in contention and long shot', () => {
+    const odds = { div: 0.07, haydn: 0.3, santi: 0.11, david: 0.09, sophie: 0.05, sam: 0.27, rachel: 0.11 };
+    const s = applyWinOdds(evaluateBets(BETS, null, fc([['2026-12-21', 4, 51]]), '2026-12-12'), odds);
+    const by = (id: string) => s.find((x) => x.bet.id === id)!;
+    expect(by('haydn')).toMatchObject({ tier: 'favourite', winChance: 0.3 });
+    expect(by('haydn').facts).toContain('Snow on the exact day: 8%');
+    expect(by('sam').tier).toBe('contention');
+    expect(by('rachel').tier).toBe('contention');
+    expect(by('div').tier).toBe('long-shot');
   });
 });

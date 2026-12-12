@@ -47,8 +47,35 @@ export interface BetStatus {
   quip: string;
   /** Days from today to the guess (negative once passed). */
   daysAway: number | null;
-  /** Snow probability (0-1) behind the outlook, if forecast-based. */
+  /** Snow probability (0-1) on the exact day, if forecast-based. */
   probability: number | null;
+  /** Chance of winning the bet (0-1), from the odds model. */
+  winChance?: number | null;
+  /** Badge tier, from the chance of winning. */
+  tier?: Tier | null;
+}
+
+export type Tier = 'favourite' | 'contention' | 'long-shot';
+export const TIER_TEXT: Record<Tier, string> = { favourite: 'FAVOURITE', contention: 'IN CONTENTION', 'long-shot': 'LONG SHOT' };
+/** Below this chance of winning (and not the favourite) a bet is a long shot. */
+export const CONTENTION_AT = 0.1;
+
+/**
+ * Badge each live bet by its chance of WINNING (not snow on the exact day):
+ * the highest is the FAVOURITE, 10% or more is IN CONTENTION, under 10% a LONG SHOT.
+ * The joke follows the tier so it agrees with the badge.
+ */
+export function applyWinOdds(statuses: BetStatus[], odds: Record<string, number> | null): BetStatus[] {
+  if (!odds) return statuses;
+  const live = statuses.filter((s) => s.state === 'waiting' || s.state === 'passed');
+  const best = Math.max(...live.map((s) => odds[s.bet.id] ?? 0));
+  return statuses.map((s) => {
+    if (s.state !== 'waiting' && s.state !== 'passed') return s;
+    const p = odds[s.bet.id] ?? 0;
+    const tier: Tier = p === best && p > 0 ? 'favourite' : p >= CONTENTION_AT ? 'contention' : 'long-shot';
+    const key: Outlook = tier === 'favourite' ? 'likely' : tier === 'contention' ? 'unlikely' : 'not-looking-good';
+    return { ...s, winChance: p, tier, quip: s.state === 'passed' ? s.quip : quip(s.bet.id, key) };
+  });
 }
 
 export const BETS: Bet[] = betsConfig.bets;
@@ -235,7 +262,7 @@ export function evaluateBets(
         bet,
         state: 'waiting',
         outlook,
-        facts: `${pct(p)} chance of snow that day: ${day.snowRuns} of ${day.runs} forecast runs show some.${temps}`,
+        facts: `Snow on the exact day: ${pct(p)} (${day.snowRuns} of ${day.runs} forecast runs show some).${temps}`,
         quip: quip(bet.id, outlook),
         daysAway,
         probability: p,
@@ -245,7 +272,7 @@ export function evaluateBets(
       bet,
       state: 'waiting',
       outlook: 'unlikely',
-      facts: `Beyond the forecast${horizon ? `, which currently runs to ${shortDate(horizon)}` : ''}. Central London only sees snow on a handful of days a winter, so the odds are long for now.`,
+      facts: `Snow on the exact day: beyond the forecast${horizon ? `, which currently runs to ${shortDate(horizon)}` : ''}.`,
       quip: quip(bet.id, 'unlikely'),
       daysAway,
       probability: null,

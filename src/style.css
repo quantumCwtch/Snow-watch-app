@@ -246,3 +246,8 @@ details summary { cursor: pointer; color: var(--link); margin: 8px 0; }
 .odds-chart svg:focus { outline: none; }
 .odds-chart svg:focus-visible { outline: 2px solid var(--accent); }
 .odds-tip { position: absolute; top: 4px; padding: 6px 10px; background: #0b0b14; border: 2px solid var(--edge); box-shadow: 3px 3px 0 #000; font-size: 0.85rem; pointer-events: none; min-width: 9rem; }
+
+.bet-favourite { color: #5fdc8a; }
+.bet-contention { color: #ffcd75; }
+.bet-long-shot { color: #ff6b6b; }
+.bet-win { margin-top: 2px; }

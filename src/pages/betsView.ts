@@ -1,10 +1,11 @@
 // Rendering for the snow bets: the full table (High scores page) and the
 // "Upcoming bet dates to watch" panel (title screen).
 import {
-  BETS, BET_RULE, NO_SNOW_DEADLINE, OUTLOOK_TEXT, evaluateBets, upcomingBets, formatGuess, countdown,
+  BETS, BET_RULE, NO_SNOW_DEADLINE, OUTLOOK_TEXT, TIER_TEXT, evaluateBets, applyWinOdds, upcomingBets, formatGuess, countdown,
   type BetStatus, type Forecast, type Spotlight,
 } from '../lib/bets';
 import { winterStatus, longDate } from '../lib/winter';
+import { computeOdds, type OddsHistory } from '../lib/odds';
 import type { LatestSnapshot, SummaryDay } from '../lib/types';
 import { avatarCanvas } from '../game/avatars';
 import { loadJson, el } from './shared';
@@ -16,20 +17,22 @@ export interface BetsData {
 }
 
 export async function loadBets(days: SummaryDay[], latest: LatestSnapshot | null, today: string): Promise<BetsData> {
-  let forecast: Forecast | null = null;
-  try {
-    forecast = await loadJson<Forecast>('data/forecast.json');
-  } catch {
-    forecast = null;
-  }
+  const [forecast, history] = await Promise.all([
+    loadJson<Forecast>('data/forecast.json').catch(() => null),
+    loadJson<OddsHistory>('data/odds-history.json').catch(() => null),
+  ]);
   const w = winterStatus(days, latest, today);
   const first = w.snowed && w.date ? { date: w.date, localTime: w.localTime } : null;
-  return { statuses: evaluateBets(BETS, first, forecast, today), forecast, firstSnowProvisional: Boolean(w.provisional) };
+  // Chance of winning: the latest point of the odds chart, so the badges and chart agree.
+  const odds = history?.points.at(-1)?.odds ?? (first ? null : computeOdds({ now: new Date(), forecast }));
+  const statuses = applyWinOdds(evaluateBets(BETS, first, forecast, today), odds);
+  return { statuses, forecast, firstSnowProvisional: Boolean(w.provisional) };
 }
 
 function badge(s: BetStatus): HTMLElement {
   if (s.state === 'won') return el('span', { className: 'bet-badge bet-won' }, 'WINNER');
   if (s.state === 'lost') return el('span', { className: 'bet-badge bet-lost' }, 'OUT');
+  if (s.tier) return el('span', { className: `bet-badge bet-${s.tier}` }, TIER_TEXT[s.tier]);
   if (!s.outlook) return el('span', { className: 'bet-badge' }, '');
   return el('span', { className: `bet-badge bet-${s.outlook}` }, OUTLOOK_TEXT[s.outlook]);
 }
@@ -58,6 +61,7 @@ function card(s: BetStatus, size: number): HTMLElement {
       el('div', { className: 'bet-head' }, el('strong', {}, s.bet.name), ' ', badge(s)),
       el('div', { className: 'bet-when' }, when(s)),
       s.bet.guess && s.state === 'waiting' ? el('div', { className: 'bet-countdown' }, countdownSpan(s.bet.guess)) : '',
+      typeof s.winChance === 'number' ? el('div', { className: 'bet-win' }, 'Chance of winning: ', el('strong', {}, `${Math.round(s.winChance * 100)}%`)) : '',
       el('div', { className: 'bet-quip' }, s.quip),
       el('div', { className: 'bet-facts small' }, s.facts),
     ),
@@ -71,8 +75,8 @@ function forecastNote(f: Forecast | null): HTMLElement {
   return el(
     'p',
     { className: 'small' },
-    `Outlook: LIKELY = at least 40% of forecast runs show snow that day; UNLIKELY = 10 to 39%; NOT LOOKING GOOD = under 10%. ` +
-      `For Rachel it's the other way round. Forecast updated ${ageText}. ${f.source}. Forecasts are only used for the bets, never for a snow verdict.`,
+    `Badges follow each person's chance of WINNING (the same numbers as the odds chart): FAVOURITE = the current leader; IN CONTENTION = 10% or more; LONG SHOT = under 10%. ` +
+      `"Snow on the exact day" is a separate number: the share of forecast runs showing snow on that date. Forecast updated ${ageText}. ${f.source}. Forecasts are only used for the bets, never for a snow verdict.`,
   );
 }
 
