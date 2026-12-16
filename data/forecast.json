@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-15T19:34:00.474Z",
+ "generatedAt": "2026-12-16T07:08:08.351Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
@@ -9,109 +9,102 @@
  "snowThresholdCm": 0.1,
  "days": [
   {
-   "date": "2026-12-15",
-   "runs": 69,
-   "snowRuns": 0,
-   "tMin": 11,
-   "tMax": 13.1
-  },
-  {
    "date": "2026-12-16",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6.5,
-   "tMax": 11.9
+   "tMin": 7,
+   "tMax": 12.2
   },
   {
    "date": "2026-12-17",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 4.3,
-   "tMax": 9.5
+   "tMin": 4.4,
+   "tMax": 9.7
   },
   {
    "date": "2026-12-18",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6.7,
+   "tMin": 7.1,
    "tMax": 10
   },
   {
    "date": "2026-12-19",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6.7,
-   "tMax": 10.5
+   "tMin": 7.5,
+   "tMax": 10.6
   },
   {
    "date": "2026-12-20",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 5.6,
-   "tMax": 8.6
+   "tMin": 5.7,
+   "tMax": 8.7
   },
   {
    "date": "2026-12-21",
    "runs": 69,
-   "snowRuns": 0,
-   "tMin": 3.9,
+   "snowRuns": 1,
+   "tMin": 3.8,
    "tMax": 8.6
   },
   {
    "date": "2026-12-22",
    "runs": 69,
    "snowRuns": 2,
-   "tMin": 4,
-   "tMax": 8.3
+   "tMin": 3.8,
+   "tMax": 8.1
   },
   {
    "date": "2026-12-23",
    "runs": 69,
-   "snowRuns": 2,
-   "tMin": 2.9,
-   "tMax": 6.9
+   "snowRuns": 0,
+   "tMin": 2.8,
+   "tMax": 7.8
   },
   {
    "date": "2026-12-24",
    "runs": 69,
-   "snowRuns": 3,
-   "tMin": 2.9,
-   "tMax": 7.2
+   "snowRuns": 0,
+   "tMin": 3.8,
+   "tMax": 8.6
   },
   {
    "date": "2026-12-25",
    "runs": 51,
    "snowRuns": 0,
-   "tMin": 3.8,
-   "tMax": 8.1
+   "tMin": 4.8,
+   "tMax": 8.8
   },
   {
    "date": "2026-12-26",
    "runs": 51,
    "snowRuns": 0,
-   "tMin": 4.7,
-   "tMax": 8.5
+   "tMin": 4.9,
+   "tMax": 9.2
   },
   {
    "date": "2026-12-27",
    "runs": 51,
-   "snowRuns": 2,
+   "snowRuns": 1,
    "tMin": 4.5,
-   "tMax": 8.2
+   "tMax": 8.8
   },
   {
    "date": "2026-12-28",
    "runs": 51,
    "snowRuns": 0,
-   "tMin": 4.8,
-   "tMax": 8.5
+   "tMin": 5.4,
+   "tMax": 9.3
   },
   {
    "date": "2026-12-29",
    "runs": 51,
    "snowRuns": 1,
-   "tMin": 4.9,
-   "tMax": 8.9
+   "tMin": 5.5,
+   "tMax": 9.2
   }
  ]
 }
