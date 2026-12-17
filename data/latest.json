@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-17T00:32:45.848Z",
- "status": "OK",
- "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
+ "generatedAt": "2026-12-17T00:51:29.539Z",
+ "status": "PARTIAL",
+ "statusMessage": "DataHub received; AWS cross-check unavailable. Snow confirmation sensors: London City Airport.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
   "datahubGeohash": "gcpvj0",
   "datahubArea": "Greater London",
-  "awsName": "London St Jamess Park Automatic Weather Station",
+  "awsName": null,
   "verified": {
    "datahub": true,
-   "aws": true
+   "aws": false
   }
  },
  "latestObservation": {
