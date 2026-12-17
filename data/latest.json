@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-17T00:51:29.539Z",
- "status": "PARTIAL",
- "statusMessage": "DataHub received; AWS cross-check unavailable. Snow confirmation sensors: London City Airport.",
+ "generatedAt": "2026-12-17T03:17:15.990Z",
+ "status": "OK",
+ "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
   "datahubGeohash": "gcpvj0",
   "datahubArea": "Greater London",
-  "awsName": null,
+  "awsName": "London St Jamess Park Automatic Weather Station",
   "verified": {
    "datahub": true,
-   "aws": false
+   "aws": true
   }
  },
  "latestObservation": {
-  "time": "2026-12-17T00:00:00Z",
+  "time": "2026-12-17T02:00:00Z",
   "weatherCode": null,
-  "temperatureC": 6.3,
+  "temperatureC": 5.53,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 96,
+  "humidityPct": 98,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -39,13 +39,13 @@
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 1,
+   "nearbyCoverageHours": 3,
    "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 1 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 3 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
@@ -54,16 +54,17 @@
    "label": "Sky not reported",
    "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 6.3,
+  "minTemperatureC": 5.4,
   "maxTemperatureC": 6.3,
-  "totalPrecipMm": null,
+  "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 1,
-   "hoursReceived": 1,
+   "hoursExpected": 4,
+   "hoursReceived": 3,
    "hoursWithCode": 0
   },
   "sources": [
-   "datahub"
+   "datahub",
+   "aws"
   ]
  },
  "yesterday": {
