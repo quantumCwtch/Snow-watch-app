@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-19T00:51:31.083Z",
- "status": "OK",
- "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
+ "generatedAt": "2026-12-19T01:09:39.546Z",
+ "status": "PARTIAL",
+ "statusMessage": "DataHub received; AWS cross-check unavailable. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
   "name": "London, St James's Park",
   "wmoId": "03770",
   "datahubGeohash": "gcpvj0",
   "datahubArea": "Greater London",
-  "awsName": "London St Jamess Park Automatic Weather Station",
+  "awsName": null,
   "verified": {
    "datahub": true,
-   "aws": true
+   "aws": false
   }
  },
  "latestObservation": {
-  "time": "2026-12-19T00:00:00Z",
+  "time": "2026-12-19T01:00:00Z",
   "weatherCode": null,
-  "temperatureC": 9.61,
+  "temperatureC": 9.42,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 79,
+  "humidityPct": 77,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -54,12 +54,12 @@
    "label": "Sky not reported",
    "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 9.6,
+  "minTemperatureC": 9.4,
   "maxTemperatureC": 9.6,
   "totalPrecipMm": null,
   "completeness": {
-   "hoursExpected": 1,
-   "hoursReceived": 1,
+   "hoursExpected": 2,
+   "hoursReceived": 2,
    "hoursWithCode": 0
   },
   "sources": [
