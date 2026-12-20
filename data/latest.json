@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-19T21:59:11.858Z",
+ "generatedAt": "2026-12-20T00:43:54.893Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2026-12-19T21:00:00Z",
+  "time": "2026-12-20T00:00:00Z",
   "weatherCode": null,
-  "temperatureC": 8.36,
+  "temperatureC": 8.38,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 98,
+  "humidityPct": 99,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -30,75 +30,56 @@
   ]
  },
  "today": {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "verdict": "NO_SNOW",
   "rule": {
-   "hailSeen": true,
+   "hailSeen": false,
    "sleetSeen": false,
    "possibleSnowHours": [],
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 22,
+   "nearbyCoverageHours": 1,
    "verdict": "NO_SNOW",
-   "triggers": [
-    {
-     "time": "2026-12-19T18:00:00Z",
-     "localTime": "18:00",
-     "code": -999,
-     "label": "Hail at London City Airport (-RA RESHGR, 19:20)",
-     "station": "London City Airport",
-     "wx": "-RA RESHGR"
-    },
-    {
-     "time": "2026-12-19T19:00:00Z",
-     "localTime": "19:00",
-     "code": -999,
-     "label": "Hail at London City Airport (-RA RESHGR, 19:20)",
-     "station": "London City Airport",
-     "wx": "-RA RESHGR"
-    }
-   ],
+   "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "Hail reported in 2 hour(s). Hail is not snow.",
-    "No snow: nearby present-weather sensors covered 22 hour(s) and ruled out snow wherever it was cold enough."
+    "No snow: nearby present-weather sensors covered 1 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
-   "category": "light-rain",
+   "category": "unknown",
    "variant": "normal",
-   "label": "Light rain or drizzle",
-   "basis": "Up to 3.4 mm fell in one hour."
+   "label": "Sky not reported",
+   "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 6.9,
-  "maxTemperatureC": 10.2,
-  "totalPrecipMm": 6.4,
+  "minTemperatureC": 8.4,
+  "maxTemperatureC": 8.4,
+  "totalPrecipMm": null,
   "completeness": {
-   "hoursExpected": 22,
-   "hoursReceived": 22,
+   "hoursExpected": 1,
+   "hoursReceived": 1,
    "hoursWithCode": 0
   },
   "sources": [
-   "datahub",
-   "aws"
+   "datahub"
   ]
  },
  "yesterday": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "verdict": "NO_SNOW",
   "possibleSnow": false,
-  "hailSeen": false,
+  "hailSeen": true,
   "confirmedBy": null,
   "nearbySnow": false,
   "scene": {
    "category": "light-rain",
    "variant": "normal",
    "label": "Light rain or drizzle",
-   "basis": "Up to 0.6 mm fell in one hour."
+   "basis": "Up to 3.4 mm fell in one hour."
   },
-  "dayFile": "data/days/2026-12-18.json"
+  "dayFile": "data/days/2026-12-19.json"
  },
  "snowDaysRecorded": 0
 }
