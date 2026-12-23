@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-22T22:21:41.663Z",
+ "generatedAt": "2026-12-23T02:06:24.839Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,9 +15,9 @@
   }
  },
  "latestObservation": {
-  "time": "2026-12-22T22:00:00Z",
+  "time": "2026-12-23T01:00:00Z",
   "weatherCode": null,
-  "temperatureC": 5.97,
+  "temperatureC": 6.2,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
@@ -30,24 +30,22 @@
   ]
  },
  "today": {
-  "date": "2026-12-22",
-  "verdict": "UNCONFIRMED",
+  "date": "2026-12-23",
+  "verdict": "NO_SNOW",
   "rule": {
    "hailSeen": false,
    "sleetSeen": false,
    "possibleSnowHours": [],
-   "relevantMissingCodeHours": [
-    "2026-12-22T22:00:00Z"
-   ],
+   "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 22,
-   "verdict": "UNCONFIRMED",
+   "nearbyCoverageHours": 2,
+   "verdict": "NO_SNOW",
    "triggers": [],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "Snow could not be ruled out for 1 hour(s): no weather code at St James's Park and no nearby sensor report that settles it."
+    "No snow: nearby present-weather sensors covered 2 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
@@ -56,12 +54,12 @@
    "label": "Sky not reported",
    "basis": "No weather code reported, and no measurable rain."
   },
-  "minTemperatureC": 4.4,
-  "maxTemperatureC": 9,
+  "minTemperatureC": 6.2,
+  "maxTemperatureC": 6.4,
   "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 23,
-   "hoursReceived": 23,
+   "hoursExpected": 3,
+   "hoursReceived": 2,
    "hoursWithCode": 0
   },
   "sources": [
@@ -70,19 +68,19 @@
   ]
  },
  "yesterday": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "verdict": "NO_SNOW",
   "possibleSnow": false,
   "hailSeen": false,
   "confirmedBy": null,
   "nearbySnow": false,
   "scene": {
-   "category": "light-rain",
+   "category": "unknown",
    "variant": "normal",
-   "label": "Light rain or drizzle",
-   "basis": "Up to 1.2 mm fell in one hour."
+   "label": "Sky not reported",
+   "basis": "No weather code reported, and no measurable rain."
   },
-  "dayFile": "data/days/2026-12-21.json"
+  "dayFile": "data/days/2026-12-22.json"
  },
  "snowDaysRecorded": 0
 }
