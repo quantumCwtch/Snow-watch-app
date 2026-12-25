@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-25T10:12:48.583Z",
+ "generatedAt": "2026-12-25T15:04:26.420Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
@@ -13,7 +13,7 @@
    "runs": 69,
    "snowRuns": 0,
    "tMin": 11.5,
-   "tMax": 13.7
+   "tMax": 13.5
   },
   {
    "date": "2026-12-26",
@@ -26,85 +26,92 @@
    "date": "2026-12-27",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 4.5,
-   "tMax": 10
+   "tMin": 4.6,
+   "tMax": 10.4
   },
   {
    "date": "2026-12-28",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 7.6,
+   "tMin": 7.4,
    "tMax": 10.8
   },
   {
    "date": "2026-12-29",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6.8,
-   "tMax": 10.7
+   "tMin": 6.9,
+   "tMax": 10.8
   },
   {
    "date": "2026-12-30",
    "runs": 69,
-   "snowRuns": 2,
-   "tMin": 3.4,
-   "tMax": 8
+   "snowRuns": 1,
+   "tMin": 3.7,
+   "tMax": 8.5
   },
   {
    "date": "2026-12-31",
    "runs": 69,
-   "snowRuns": 9,
-   "tMin": 2,
-   "tMax": 5.4
+   "snowRuns": 8,
+   "tMin": 2.1,
+   "tMax": 5.5
   },
   {
    "date": "2027-01-01",
    "runs": 69,
-   "snowRuns": 6,
+   "snowRuns": 14,
    "tMin": 1.2,
    "tMax": 6.2
   },
   {
    "date": "2027-01-02",
    "runs": 69,
-   "snowRuns": 4,
+   "snowRuns": 6,
    "tMin": 2.5,
    "tMax": 8.2
   },
   {
    "date": "2027-01-03",
    "runs": 69,
-   "snowRuns": 2,
+   "snowRuns": 8,
    "tMin": 3.1,
    "tMax": 7.2
   },
   {
    "date": "2027-01-04",
    "runs": 51,
-   "snowRuns": 4,
+   "snowRuns": 7,
    "tMin": 1.6,
    "tMax": 6.2
   },
   {
    "date": "2027-01-05",
    "runs": 51,
-   "snowRuns": 4,
+   "snowRuns": 10,
    "tMin": 2,
    "tMax": 6.8
   },
   {
    "date": "2027-01-06",
    "runs": 51,
-   "snowRuns": 6,
+   "snowRuns": 7,
    "tMin": 2.5,
    "tMax": 7.2
   },
   {
    "date": "2027-01-07",
    "runs": 51,
-   "snowRuns": 3,
+   "snowRuns": 4,
    "tMin": 3.6,
    "tMax": 8.1
+  },
+  {
+   "date": "2027-01-08",
+   "runs": 51,
+   "snowRuns": 3,
+   "tMin": 4.6,
+   "tMax": 8.9
   }
  ]
 }
