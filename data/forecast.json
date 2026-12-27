@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T19:36:56.526Z",
+ "generatedAt": "2026-12-27T23:10:30.206Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
@@ -13,105 +13,105 @@
    "runs": 69,
    "snowRuns": 0,
    "tMin": 4.9,
-   "tMax": 10.7
+   "tMax": 11.1
   },
   {
    "date": "2026-12-28",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6.6,
-   "tMax": 10.7
+   "tMin": 6.5,
+   "tMax": 10.9
   },
   {
    "date": "2026-12-29",
    "runs": 69,
    "snowRuns": 0,
-   "tMin": 6,
+   "tMin": 6.1,
    "tMax": 10.9
   },
   {
    "date": "2026-12-30",
    "runs": 69,
-   "snowRuns": 1,
-   "tMin": 4.4,
-   "tMax": 10
+   "snowRuns": 0,
+   "tMin": 4.5,
+   "tMax": 10.2
   },
   {
    "date": "2026-12-31",
    "runs": 69,
-   "snowRuns": 4,
-   "tMin": 2.4,
-   "tMax": 5.9
+   "snowRuns": 5,
+   "tMin": 2.6,
+   "tMax": 6.2
   },
   {
    "date": "2027-01-01",
    "runs": 69,
-   "snowRuns": 10,
-   "tMin": 1.3,
-   "tMax": 6.1
+   "snowRuns": 8,
+   "tMin": 1.4,
+   "tMax": 6
   },
   {
    "date": "2027-01-02",
    "runs": 69,
-   "snowRuns": 17,
-   "tMin": 0.6,
-   "tMax": 5.6
+   "snowRuns": 11,
+   "tMin": 1.2,
+   "tMax": 5.2
   },
   {
    "date": "2027-01-03",
    "runs": 69,
-   "snowRuns": 10,
-   "tMin": -0.3,
+   "snowRuns": 12,
+   "tMin": -0.1,
    "tMax": 4.1
   },
   {
    "date": "2027-01-04",
    "runs": 69,
-   "snowRuns": 5,
-   "tMin": -0.1,
-   "tMax": 4.9
+   "snowRuns": 6,
+   "tMin": 0.6,
+   "tMax": 5.4
   },
   {
    "date": "2027-01-05",
    "runs": 69,
-   "snowRuns": 4,
-   "tMin": 1.7,
-   "tMax": 6.4
+   "snowRuns": 2,
+   "tMin": 2.3,
+   "tMax": 7.6
   },
   {
    "date": "2027-01-06",
    "runs": 51,
-   "snowRuns": 4,
-   "tMin": 2.7,
-   "tMax": 8.2
+   "snowRuns": 2,
+   "tMin": 3.5,
+   "tMax": 8.5
   },
   {
    "date": "2027-01-07",
    "runs": 51,
-   "snowRuns": 3,
-   "tMin": 4.1,
-   "tMax": 8.4
+   "snowRuns": 1,
+   "tMin": 4.6,
+   "tMax": 9
   },
   {
    "date": "2027-01-08",
    "runs": 51,
-   "snowRuns": 2,
-   "tMin": 4.2,
-   "tMax": 8.6
+   "snowRuns": 3,
+   "tMin": 4.6,
+   "tMax": 9.1
   },
   {
    "date": "2027-01-09",
    "runs": 51,
-   "snowRuns": 4,
-   "tMin": 3.8,
-   "tMax": 7.8
+   "snowRuns": 1,
+   "tMin": 4,
+   "tMax": 8.6
   },
   {
    "date": "2027-01-10",
    "runs": 51,
-   "snowRuns": 1,
-   "tMin": 3.7,
-   "tMax": 7.9
+   "snowRuns": 4,
+   "tMin": 3.4,
+   "tMax": 7.7
   }
  ]
 }
