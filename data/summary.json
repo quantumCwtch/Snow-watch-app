@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T23:41:14.963Z",
+ "generatedAt": "2026-12-28T02:52:26.138Z",
  "launchDate": "2026-11-04",
  "counts": {
   "SNOW": 0,
   "SLEET": 0,
   "UNCONFIRMED": 0,
-  "NO_SNOW": 53,
+  "NO_SNOW": 54,
   "NO_DATA": 0
  },
  "snowDays": [],
  "sleetDays": [],
  "longestRunWithoutSnow": {
-  "days": 53,
+  "days": 54,
   "from": "2026-11-04",
-  "to": "2026-12-26"
+  "to": "2026-12-27"
  },
- "currentRunWithoutSnow": 53,
+ "currentRunWithoutSnow": 54,
  "days": [
   {
    "date": "2026-11-04",
@@ -993,6 +993,25 @@
    "minTemperatureC": 6.2,
    "maxTemperatureC": 12.9,
    "totalPrecipMm": 3.8,
+   "sources": [
+    "datahub",
+    "aws"
+   ],
+   "completeness": 1
+  },
+  {
+   "date": "2026-12-27",
+   "verdict": "NO_SNOW",
+   "possibleSnow": false,
+   "hailSeen": false,
+   "firstSnowLocalTime": null,
+   "confirmedBy": null,
+   "nearbySnow": false,
+   "category": "unknown",
+   "variant": "normal",
+   "minTemperatureC": 5.1,
+   "maxTemperatureC": 12.3,
+   "totalPrecipMm": 0,
    "sources": [
     "datahub",
     "aws"
