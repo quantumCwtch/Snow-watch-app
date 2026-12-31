@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T23:56:04.547Z",
+ "generatedAt": "2026-12-31T00:58:40.328Z",
  "source": "Open-Meteo ensemble API: ukmo_global_ensemble_20km, ecmwf_ifs025 (CC BY 4.0)",
  "location": {
   "latitude": 51.5049,
@@ -8,13 +8,6 @@
  },
  "snowThresholdCm": 0.1,
  "days": [
-  {
-   "date": "2026-12-30",
-   "runs": 69,
-   "snowRuns": 0,
-   "tMin": 5.1,
-   "tMax": 10.6
-  },
   {
    "date": "2026-12-31",
    "runs": 69,
