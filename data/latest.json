@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T20:21:03.921Z",
+ "generatedAt": "2027-01-01T20:46:59.824Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -41,12 +41,11 @@
     "2027-01-01T12:00:00Z",
     "2027-01-01T13:00:00Z",
     "2027-01-01T14:00:00Z",
-    "2027-01-01T15:00:00Z",
-    "2027-01-01T20:00:00Z"
+    "2027-01-01T15:00:00Z"
    ],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 20,
+   "nearbyCoverageHours": 21,
    "verdict": "UNCONFIRMED",
    "triggers": [
     {
@@ -109,7 +108,7 @@
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "Snow could not be ruled out for 6 hour(s): no weather code at St James's Park and no nearby sensor report that settles it."
+    "Snow could not be ruled out for 5 hour(s): no weather code at St James's Park and no nearby sensor report that settles it."
    ]
   },
   "scene": {
