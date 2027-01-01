@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T12:32:39.843Z",
+ "generatedAt": "2027-01-01T20:21:03.921Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2027-01-01T12:00:00Z",
+  "time": "2027-01-01T20:00:00Z",
   "weatherCode": null,
-  "temperatureC": 3.71,
+  "temperatureC": 2.4,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 94,
+  "humidityPct": 89,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -31,16 +31,23 @@
  },
  "today": {
   "date": "2027-01-01",
-  "verdict": "NO_SNOW",
+  "verdict": "UNCONFIRMED",
   "rule": {
    "hailSeen": true,
    "sleetSeen": true,
    "possibleSnowHours": [],
-   "relevantMissingCodeHours": [],
+   "relevantMissingCodeHours": [
+    "2027-01-01T11:00:00Z",
+    "2027-01-01T12:00:00Z",
+    "2027-01-01T13:00:00Z",
+    "2027-01-01T14:00:00Z",
+    "2027-01-01T15:00:00Z",
+    "2027-01-01T20:00:00Z"
+   ],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 13,
-   "verdict": "NO_SNOW",
+   "nearbyCoverageHours": 20,
+   "verdict": "UNCONFIRMED",
    "triggers": [
     {
      "time": "2027-01-01T06:00:00Z",
@@ -81,14 +88,28 @@
      "label": "Hail at London City Airport (-RA RESHGR, 09:20)",
      "station": "London City Airport",
      "wx": "-RA RESHGR"
+    },
+    {
+     "time": "2027-01-01T11:00:00Z",
+     "localTime": "11:00",
+     "code": -999,
+     "label": "Hail at London City Airport (SHGR, 11:20)",
+     "station": "London City Airport",
+     "wx": "SHGR"
+    },
+    {
+     "time": "2027-01-01T12:00:00Z",
+     "localTime": "12:00",
+     "code": -999,
+     "label": "Hail at London City Airport (SHGR, 11:20)",
+     "station": "London City Airport",
+     "wx": "SHGR"
     }
    ],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "Hail reported in 4 hour(s). Hail is not snow.",
-    "Sleet seen alongside hail.",
-    "No snow: nearby present-weather sensors covered 13 hour(s) and ruled out snow wherever it was cold enough."
+    "Snow could not be ruled out for 6 hour(s): no weather code at St James's Park and no nearby sensor report that settles it."
    ]
   },
   "scene": {
@@ -97,12 +118,12 @@
    "label": "Light rain or drizzle",
    "basis": "Up to 3.2 mm fell in one hour."
   },
-  "minTemperatureC": 3,
+  "minTemperatureC": 2.4,
   "maxTemperatureC": 4.6,
-  "totalPrecipMm": 9,
+  "totalPrecipMm": 13.6,
   "completeness": {
-   "hoursExpected": 13,
-   "hoursReceived": 13,
+   "hoursExpected": 21,
+   "hoursReceived": 21,
    "hoursWithCode": 0
   },
   "sources": [
