@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T06:56:57.767Z",
+ "generatedAt": "2027-01-01T11:44:07.960Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2027-01-01T06:00:00Z",
+  "time": "2027-01-01T11:00:00Z",
   "weatherCode": null,
-  "temperatureC": 4.29,
+  "temperatureC": 4.13,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 82,
+  "humidityPct": 93,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -33,33 +33,68 @@
   "date": "2027-01-01",
   "verdict": "NO_SNOW",
   "rule": {
-   "hailSeen": false,
-   "sleetSeen": false,
+   "hailSeen": true,
+   "sleetSeen": true,
    "possibleSnowHours": [],
    "relevantMissingCodeHours": [],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 7,
+   "nearbyCoverageHours": 12,
    "verdict": "NO_SNOW",
-   "triggers": [],
+   "triggers": [
+    {
+     "time": "2027-01-01T06:00:00Z",
+     "localTime": "06:00",
+     "code": -999,
+     "label": "Sleet at London City Airport (-RASN, 05:50)",
+     "station": "London City Airport",
+     "wx": "-RASN"
+    },
+    {
+     "time": "2027-01-01T07:00:00Z",
+     "localTime": "07:00",
+     "code": -999,
+     "label": "Hail at London City Airport (SHGR, 08:50)",
+     "station": "London City Airport",
+     "wx": "SHGR"
+    },
+    {
+     "time": "2027-01-01T08:00:00Z",
+     "localTime": "08:00",
+     "code": -999,
+     "label": "Hail at London City Airport (SHGR, 08:50)",
+     "station": "London City Airport",
+     "wx": "SHGR"
+    },
+    {
+     "time": "2027-01-01T09:00:00Z",
+     "localTime": "09:00",
+     "code": -999,
+     "label": "Hail at London City Airport (SHGR, 08:50)",
+     "station": "London City Airport",
+     "wx": "SHGR"
+    }
+   ],
    "possibleSnow": false,
    "confirmedBy": null,
    "reasons": [
-    "No snow: nearby present-weather sensors covered 7 hour(s) and ruled out snow wherever it was cold enough."
+    "Hail reported in 3 hour(s). Hail is not snow.",
+    "Sleet seen alongside hail.",
+    "No snow: nearby present-weather sensors covered 12 hour(s) and ruled out snow wherever it was cold enough."
    ]
   },
   "scene": {
-   "category": "unknown",
+   "category": "light-rain",
    "variant": "normal",
-   "label": "Sky not reported",
-   "basis": "No weather code reported, and no measurable rain."
+   "label": "Light rain or drizzle",
+   "basis": "Up to 3.2 mm fell in one hour."
   },
   "minTemperatureC": 3,
-  "maxTemperatureC": 4.3,
-  "totalPrecipMm": 0,
+  "maxTemperatureC": 4.6,
+  "totalPrecipMm": 8.6,
   "completeness": {
-   "hoursExpected": 7,
-   "hoursReceived": 7,
+   "hoursExpected": 12,
+   "hoursReceived": 12,
    "hoursWithCode": 0
   },
   "sources": [
