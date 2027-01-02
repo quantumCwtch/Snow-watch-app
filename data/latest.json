@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T06:19:57.001Z",
+ "generatedAt": "2027-01-02T08:20:17.219Z",
  "status": "OK",
  "statusMessage": "Met Office DataHub and AWS observations received. Snow confirmation sensors: London City Airport, Northolt, Heathrow.",
  "station": {
@@ -15,14 +15,14 @@
   }
  },
  "latestObservation": {
-  "time": "2027-01-02T06:00:00Z",
+  "time": "2027-01-02T08:00:00Z",
   "weatherCode": null,
-  "temperatureC": 1.7,
+  "temperatureC": 1.93,
   "visibilityM": null,
   "windSpeedMs": null,
   "windGustMs": null,
   "windDirection": null,
-  "humidityPct": 93,
+  "humidityPct": 91,
   "mslpHpa": null,
   "precipMm": null,
   "sources": [
@@ -37,11 +37,11 @@
    "sleetSeen": false,
    "possibleSnowHours": [],
    "relevantMissingCodeHours": [
-    "2027-01-02T06:00:00Z"
+    "2027-01-02T08:00:00Z"
    ],
    "unexpectedCodes": [],
    "nearbySnowHours": [],
-   "nearbyCoverageHours": 6,
+   "nearbyCoverageHours": 8,
    "verdict": "UNCONFIRMED",
    "triggers": [],
    "possibleSnow": false,
@@ -60,8 +60,8 @@
   "maxTemperatureC": 2.2,
   "totalPrecipMm": 0,
   "completeness": {
-   "hoursExpected": 7,
-   "hoursReceived": 7,
+   "hoursExpected": 9,
+   "hoursReceived": 9,
    "hoursWithCode": 0
   },
   "sources": [
